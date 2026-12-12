@@ -153,9 +153,14 @@ function seed(){
 let S, storageOK=true;
 try{const raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){storageOK=false}
 if(!S){S=seed();logSched()}
-const fill=()=>{S.profile=S.profile||{height:''};S.weights=S.weights||{};S.meals=S.meals||[];S.favs=S.favs||[];S.goals=S.goals||{}};
+const fill=()=>{S.profile=S.profile||{height:''};S.weights=S.weights||{};S.meals=S.meals||[];S.favs=S.favs||[];S.goals=S.goals||{};S.gone=S.gone||{};S.dts=S.dts||{}};
 fill();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}}
+const CFGK=['programs','cardioTypes','set','goals','profile','schedLog','since'];
+const cfgStr=()=>JSON.stringify(CFGK.map(k=>S[k]));
+let lastCfg=cfgStr();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true}catch(e){storageOK=false}}
+function save(){if(cfgStr()!==lastCfg){lastCfg=cfgStr();S.cfgTs=Date.now()}persist();scheduleSync()}
+const stamp=k=>{S.dts[k]=Date.now()}, rip=id=>{S.gone[id]=Date.now()};
 /* schedule history keeps past "missed" days unchanged when the term timetable changes */
 function logSched(){
   const days=[...new Set([...S.programs,...S.cardioTypes].flatMap(p=>p.days))].sort();
@@ -216,13 +221,15 @@ function vToday(){
     return `<div style="text-align:center;flex:1"><div class="mut">${DAYS[x.getDay()]}</div><span class="chip ${st==='t'?'g':st==='x'?'r':''}" ${k===t?'style="outline:2px solid #fff"':''}>${x.getDate()}</span></div>`}).join('');
   const card=p=>`<div class="card"><div class="row between"><div><h2>${esc(p.name)}</h2><div class="mut">${esc(p.gym)} · ${p.items.length} exercises</div></div>${done.some(s=>s.programId===p.id)?'<span class="chip g">Finished</span>':''}</div>
     <p class="mut">${p.items.map(i=>esc(exOf(i.exId).name)).join(' · ')||'No exercises yet'}</p><button class="pri wide" data-act="start" data-id="${p.id}">Start workout</button></div>`;
-  return head('Today',nice(t))+`<div class="grid"><div class="card row" style="flex-wrap:nowrap;gap:2px">${week}</div></div>
+  return head('Today',nice(t)+syncTag())+`<div class="grid"><div class="card row" style="flex-wrap:nowrap;gap:2px">${week}</div></div>
   <div class="grid two" style="margin-top:12px">
   <div class="grid">${due.map(card).join('')||(cdue.length?'':'<div class="card"><h2>Rest day</h2><p class="mut">Nothing scheduled. You can still start any program below.</p></div>')}
   ${cdue.map(c=>`<div class="card row between"><div><h3>${esc(c.name)}</h3><div class="mut">Scheduled cardio</div></div><button class="pri" data-act="cardio" data-id="${c.id}">Log</button></div>`).join('')}</div>
   <div class="grid">
   <div class="card"><h3>Watch data today</h3><div class="cols" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
-    <label>Steps<input id="d_steps" inputmode="numeric" data-daily="steps" value="${d.steps??''}"></label><label>Calories burned (kcal)<input id="d_kcal" inputmode="numeric" data-daily="kcal" value="${d.kcal??''}"></label></div></div>
+    <label>Steps<input id="d_steps" inputmode="numeric" data-daily="steps" value="${d.steps??''}"></label><label>Calories burned (kcal)<input id="d_kcal" inputmode="numeric" data-daily="kcal" value="${d.kcal??''}"></label></div>
+    <label style="margin-top:12px">From the Health shortcut (one line per day: date,steps,kcal)<textarea id="h_txt" rows="2" placeholder="2026-12-12,8500,420"></textarea></label>
+    <div class="row" style="margin-top:8px"><button class="sm" data-act="pasteclip">Paste from clipboard</button><button class="sm" data-act="importhealth">Import text above</button></div><p class="mut" id="h_msg" role="status"></p></div>
   <div class="card"><h3>Start another</h3><div class="pick">${S.programs.filter(p=>!due.includes(p)).map(p=>`<button data-act="start" data-id="${p.id}">${esc(p.name)}</button>`).join('')}<button data-act="cardio">+ Cardio</button></div></div>
   </div></div>`;
 }
@@ -377,8 +384,76 @@ async function analyze(){
   finally{d.busy=false;if(draft===d&&!sheetEl.hidden)redrawMeal()}
 }
 
+/* ---------- watch data from the Health shortcut ---------- */
+function importHealth(text){let n=0;
+  for(const m of String(text).matchAll(/(\d{4}-\d{2}-\d{2})\D+?(\d+)(?:\D+?(\d+))?/g)){
+    const d=m[1],st=+m[2],k=m[3]?+m[3]:null;if(d>ymd()||st>200000)continue;
+    const o=S.daily[d]||(S.daily[d]={});o.steps=st;if(k!=null&&k<20000)o.kcal=k;stamp('d:'+d);n++}
+  return n}
+
+/* ---------- sync between devices (Firebase, free plan) ---------- */
+const SYK='liftlog.sync'; /* sign-in details stay out of the app data and out of backups */
+const syn=()=>{try{return JSON.parse(localStorage.getItem(SYK)||'null')}catch(e){return null}};
+const setSyn=o=>{try{o?localStorage.setItem(SYK,JSON.stringify(o)):localStorage.removeItem(SYK)}catch(e){}};
+let syncMsg='',syncing=false,syncT=null,lastTry=0;
+const syncTag=()=>{const c=syn();if(!c)return'';return syncMsg.startsWith('Problem')?' · Sync problem':c.last?` · Synced ${new Date(c.last).toTimeString().slice(0,5)}`:''};
+async function jf(url,opt){const r=await fetch(url,opt),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error?.message||('HTTP '+r.status));e.status=r.status;throw e}return j}
+async function idToken(c){if(c.idToken&&c.exp>Date.now()+60000)return c.idToken;
+  const j=await jf('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(c.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.refresh)});
+  Object.assign(c,{idToken:j.id_token,refresh:j.refresh_token,exp:Date.now()+(+j.expires_in)*1000});setSyn(c);return c.idToken}
+function outDocs(){
+  const strip=a=>a.map(({thumb,...r})=>r), docs={cfg:{cfg:Object.fromEntries(CFGK.map(k=>[k,S[k]])),cfgTs:S.cfgTs||0,custom:S.custom,favs:strip(S.favs),daily:S.daily,weights:S.weights,dts:S.dts,gone:S.gone}};
+  for(const [k,list] of [['sessions',S.sessions],['cardio',S.cardio],['meals',strip(S.meals)]])for(const x of list){
+    const n='log-'+String(x.date||ymd(new Date(x.ts))).slice(0,4),d=docs[n]||(docs[n]={sessions:[],cardio:[],meals:[]});d[k].push(x)}
+  return docs}
+function mergeRemote(rem){
+  const cfg=rem.cfg, logs=Object.entries(rem).filter(([n])=>n.startsWith('log-')).map(([,l])=>l);
+  S.gone=Object.assign({},cfg?.gone,S.gone);
+  /* lists are merged by id so nothing added on one device is lost; deletions are remembered */
+  const union=(loc,r)=>{const m=new Map();for(const x of r||[])m.set(x.id,x);for(const x of loc||[])m.set(x.id,x);return[...m.values()].filter(x=>!S.gone[x.id]).sort((a,b)=>(a.ts||0)-(b.ts||0))};
+  S.sessions=union(S.sessions,logs.flatMap(l=>l.sessions));S.cardio=union(S.cardio,logs.flatMap(l=>l.cardio));S.meals=union(S.meals,logs.flatMap(l=>l.meals));
+  S.custom=union(S.custom,cfg?.custom);S.favs=union(S.favs,cfg?.favs);
+  /* per-day values: the most recently edited copy wins */
+  const mm=(own,r,pre)=>{for(const[k,v]of Object.entries(r||{})){const rt=cfg.dts?.[pre+k]||0,lt=S.dts[pre+k]||0;if(!(k in own)||rt>lt){own[k]=v;S.dts[pre+k]=rt}}};
+  if(cfg){mm(S.daily,cfg.daily,'d:');mm(S.weights,cfg.weights,'w:');
+    if((cfg.cfgTs||0)>(S.cfgTs||0)||!(S.cfgTs||0)){CFGK.forEach(k=>{if(cfg.cfg?.[k]!==undefined)S[k]=cfg.cfg[k]});S.cfgTs=cfg.cfgTs||0;lastCfg=cfgStr()}}
+}
+function scheduleSync(){if(syncing||!syn())return;clearTimeout(syncT);syncT=setTimeout(()=>sync(),4000)}
+const setStat=t=>{syncMsg=t;const e=document.getElementById('y_msg');if(e)e.textContent=t};
+async function sync(manual){
+  const c=syn();if(!c||syncing)return;if(!manual&&Date.now()-lastTry<15000)return;lastTry=Date.now();syncing=true;setStat('Syncing…');
+  try{
+    const H={Authorization:'Bearer '+await idToken(c)},base=`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/users/${encodeURIComponent(c.uid)}/sync`;
+    const rem={},raw={};let pt='';
+    do{const j=await jf(base+'?pageSize=100'+(pt?'&pageToken='+encodeURIComponent(pt):''),{headers:H});
+      for(const d of j.documents||[]){const n=d.name.split('/').pop(),t=d.fields?.j?.stringValue;if(t){raw[n]=t;try{rem[n]=JSON.parse(t)}catch(e){}}}pt=j.nextPageToken||''}while(pt);
+    mergeRemote(rem);
+    for(const[n,o]of Object.entries(outDocs())){const t=JSON.stringify(o);if(t===raw[n])continue;
+      if(t.length>900000)throw new Error('Data is too large to sync');
+      await jf(`${base}/${encodeURIComponent(n)}?updateMask.fieldPaths=j`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({fields:{j:{stringValue:t}}})})}
+    c.last=Date.now();setSyn(c);setStat('Synced at '+new Date(c.last).toTimeString().slice(0,5));
+  }catch(e){setStat('Problem: '+(e instanceof TypeError?'no internet, or the request was blocked.':e.status===401||e.status===403?'Firebase refused access. Check the rules and that you are signed in with the right account. ('+e.message+')':e.message))}
+  finally{syncing=false;persist();const a=document.activeElement?.tagName;if(sheetEl.hidden&&!['INPUT','TEXTAREA','SELECT'].includes(a))render()}
+}
+async function connect(){
+  const g=i=>document.getElementById(i).value.trim(),c={apiKey:g('y_key'),projectId:g('y_proj'),email:g('y_mail')},pw=document.getElementById('y_pw').value;
+  if(!c.apiKey||!c.projectId||!c.email||!pw){setStat('Fill in all four boxes.');return}
+  setStat('Signing in…');
+  try{const j=await jf('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(c.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:c.email,password:pw,returnSecureToken:true})});
+    Object.assign(c,{uid:j.localId,refresh:j.refreshToken,idToken:j.idToken,exp:Date.now()+(+j.expiresIn)*1000});setSyn(c);
+    for(const k of Object.keys(S.daily))if(!S.dts['d:'+k])stamp('d:'+k);for(const k of Object.keys(S.weights))if(!S.dts['w:'+k])stamp('w:'+k);
+    persist();render();sync(true)}
+  catch(e){setStat('Could not sign in: '+(e instanceof TypeError?'no internet, or the request was blocked.':e.message.replace(/_/g,' ').toLowerCase()))}
+}
+function syncCard(){const c=syn();
+  if(c)return `<div class="card"><h3>Sync between devices</h3><p>Connected as <b>${esc(c.email)}</b></p><p class="mut" id="y_msg" role="status">${esc(syncMsg)}</p><div class="row"><button class="pri" data-act="syncnow">Sync now</button><button class="bad" data-act="disc">Disconnect</button></div><p class="mut">Syncs when you open the app and a few seconds after each change. A workout in progress stays on this device until you finish it.</p></div>`;
+  return `<div class="card"><h3>Sync between devices</h3><p class="mut">Use the same Firebase account on every device. These boxes are saved only on this device.</p>
+   <label>Web API key<input id="y_key" autocomplete="off" autocapitalize="off"></label><label style="margin-top:8px">Project ID<input id="y_proj" autocomplete="off" autocapitalize="off"></label>
+   <label style="margin-top:8px">Account email<input id="y_mail" type="email" autocomplete="off" autocapitalize="off"></label><label style="margin-top:8px">Account password<input id="y_pw" type="password" autocomplete="off"></label>
+   <p class="mut" id="y_msg" role="status">${esc(syncMsg)}</p><button class="pri wide" data-act="connect">Connect and sync</button></div>`}
+
 function vStats(){
-  const t=ymd(), log=Object.entries(S.weights).sort((a,b)=>b[0].localeCompare(a[0])), last=log[0];
+  const t=ymd(), log=Object.entries(S.weights).filter(([,v])=>v!=null).sort((a,b)=>b[0].localeCompare(a[0])), last=log[0];
   return `<div class="card"><h3>My stats</h3><div class="grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">
   <label>Height (cm)<input id="b_h" inputmode="decimal" data-body="height" value="${S.profile.height}"></label>
   <label>Weight today (kg)<input id="b_w" inputmode="decimal" data-body="weight" value="${S.weights[t]??''}" placeholder="${last?last[1]:''}"></label></div>
@@ -406,6 +481,7 @@ function vSettings(){
   <div class="card"><h3>Food photo analysis</h3><p class="mut">Get a free key from Google AI Studio (aistudio.google.com). It is saved only on this device and is left out of backups. Never share it.</p>
    <label>Gemini API key<input id="g_key" type="password" autocomplete="off" data-gem="key" value="${esc(gem().key)}"></label>
    <label style="margin-top:8px">Model<input id="g_model" autocapitalize="off" data-gem="model" value="${esc(gem().model)}"></label></div>
+  ${syncCard()}
   <div class="card"><h3>Backup</h3><p class="mut">Data stays in this browser. Copy a backup now and then, or to move it to your iPad.</p>
    <div class="row"><button class="pri" data-act="export">Copy backup</button><button data-act="import">Restore from text</button></div>
    <textarea id="io" rows="4" style="margin-top:8px" placeholder="Paste a backup here, then tap Restore">${esc(UI.io)}</textarea><p class="mut" role="status">${esc(UI.msg)}</p>
@@ -480,7 +556,7 @@ const ACT={
   toggle:b=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));return false},
   saveex:()=>{const name=document.getElementById('x_name').value.trim(),p=picked('p');if(!name||!p.length){document.getElementById('x_err').textContent='Add a name and at least one main muscle.';return false}
     S.custom.push({id:'c'+uid(),name,type:document.getElementById('x_type').value,p,s:picked('s').filter(m=>!p.includes(m)),custom:true});save();closeSheet();return false},
-  delex:b=>{const id=b.dataset.ex;if(S.programs.some(p=>p.items.some(i=>i.exId===id))||S.sessions.some(s=>s.ex.some(e=>e.exId===id))||S.active?.ex.some(e=>e.exId===id)){b.textContent='In use, cannot delete';return false}if(!sure(b))return false;S.custom=S.custom.filter(e=>e.id!==id)},
+  delex:b=>{const id=b.dataset.ex;if(S.programs.some(p=>p.items.some(i=>i.exId===id))||S.sessions.some(s=>s.ex.some(e=>e.exId===id))||S.active?.ex.some(e=>e.exId===id)){b.textContent='In use, cannot delete';return false}if(!sure(b))return false;rip(id);S.custom=S.custom.filter(e=>e.id!==id)},
   ctype:b=>{const c=S.cardioTypes.find(x=>x.id===b.dataset.id)||{id:'',name:'',p:[],hours:24};
     openSheet(c.id?'Edit cardio':'New cardio type',`<label>Name<input id="c_name" value="${esc(c.name)}"></label><h3 style="margin-top:12px">Muscles that turn orange</h3>${muscleToggles('c',c.p)}<label style="margin-top:12px">Hours they stay orange<input id="c_hours" inputmode="numeric" value="${c.hours}"></label><button class="pri wide" style="margin-top:12px" data-act="savectype" data-id="${c.id}">Save</button>${c.id?`<button class="bad wide" style="margin-top:8px" data-act="delctype" data-id="${c.id}">Delete type</button>`:''}`);return false},
   savectype:b=>{const name=document.getElementById('c_name').value.trim();if(!name){document.getElementById('c_name').focus();return false}let c=S.cardioTypes.find(x=>x.id===b.dataset.id);if(!c){c={id:uid(),days:[]};S.cardioTypes.push(c)}Object.assign(c,{name,p:picked('c'),hours:+num(document.getElementById('c_hours').value)||0});save();closeSheet();return false},
@@ -489,6 +565,10 @@ const ACT={
   savecardio:()=>{const g=i=>document.getElementById(i).value,c=S.cardioTypes.find(x=>x.id===g('k_type'));if(!c||!num(g('k_min'))){document.getElementById('k_err').textContent='Enter how many minutes you did.';return false}
     S.cardio.push({id:uid(),type:c.id,name:c.name,p:c.p,hours:c.hours,date:ymd(),ts:Date.now(),min:num(g('k_min')),km:num(g('k_km')),kcal:num(g('k_kcal'))});save();closeSheet();return false},
   mus:b=>{if(!sheetEl.hidden)return false;UI.mus=b.dataset.m}, day:b=>{UI.day=b.dataset.d},
+  pasteclip:()=>{const m=document.getElementById('h_msg');
+    try{navigator.clipboard.readText().then(t=>{const n=importHealth(t);if(n){save();render()}else m.textContent='Nothing to import. Run the shortcut first, or paste into the box and tap Import.'},()=>{m.textContent='Clipboard access was refused. Paste into the box and tap Import.'})}catch(e){m.textContent='Paste into the box and tap Import.'}return false},
+  importhealth:()=>{const n=importHealth(document.getElementById('h_txt').value);if(!n){document.getElementById('h_msg').textContent='No lines like 2026-12-12,8500,420 found.';return false}},
+  connect:()=>{connect();return false}, syncnow:()=>{sync(true);return false}, disc:()=>{setSyn(null);syncMsg='';UI.msg=''},
   refresh:()=>{},
   fday:b=>{const x=pdate(UI.fday);x.setDate(x.getDate()+ +b.dataset.d);if(ymd(x)<=ymd())UI.fday=ymd(x)},
   photo:b=>{document.getElementById('f_'+b.dataset.src).click();return false},
@@ -498,17 +578,17 @@ const ACT={
     const m={name,thumb:draft.thumb};NUT.forEach(([k])=>m[k]=+draft[k]||0);
     S.meals.push({...m,id:uid(),date:UI.fday,ts:Date.now()});if(document.getElementById('m_fav').checked)S.favs.push({...m,id:uid()});draft=null;save();closeSheet();return false},
   fav:b=>{const f=S.favs.find(x=>x.id===b.dataset.id);S.meals.push({...f,id:uid(),date:UI.fday,ts:Date.now()})},
-  delfav:b=>{if(b.dataset.sure){S.favs=S.favs.filter(f=>f.id!==b.dataset.id);return}b.dataset.sure=1;b.textContent='Remove?';setTimeout(()=>{delete b.dataset.sure;b.textContent='×'},3000);return false},
-  delmeal:b=>{if(!sure(b))return false;S.meals=S.meals.filter(m=>m.id!==b.dataset.id)},
+  delfav:b=>{if(b.dataset.sure){rip(b.dataset.id);S.favs=S.favs.filter(f=>f.id!==b.dataset.id);return}b.dataset.sure=1;b.textContent='Remove?';setTimeout(()=>{delete b.dataset.sure;b.textContent='×'},3000);return false},
+  delmeal:b=>{if(!sure(b))return false;rip(b.dataset.id);S.meals=S.meals.filter(m=>m.id!==b.dataset.id)},
   week:b=>{UI.week=Math.min(0,UI.week+ +b.dataset.d)},
   year:b=>{UI.year+=+b.dataset.d},
-  delsess:b=>{if(!sure(b))return false;S.sessions=S.sessions.filter(s=>s.id!==b.dataset.id)}, delcardio:b=>{if(!sure(b))return false;S.cardio=S.cardio.filter(c=>c.id!==b.dataset.id)},
+  delsess:b=>{if(!sure(b))return false;rip(b.dataset.id);S.sessions=S.sessions.filter(s=>s.id!==b.dataset.id)}, delcardio:b=>{if(!sure(b))return false;rip(b.dataset.id);S.cardio=S.cardio.filter(c=>c.id!==b.dataset.id)},
   close:()=>{closeSheet();return false}, tplus:()=>{tEnd=Math.max(tEnd,Date.now())+15000;clearInterval(tInt);tInt=setInterval(tick,250);tick();return false}, tstop:()=>{stopTimer();return false},
   export:()=>{UI.io=JSON.stringify(S);const box=document.getElementById('io');box.value=UI.io;const fail=()=>{box.select();UI.msg='Selected. Use Copy from the menu.';document.querySelector('[role=status]').textContent=UI.msg};
     try{navigator.clipboard.writeText(UI.io).then(()=>{document.querySelector('[role=status]').textContent='Copied. Paste it into Notes to keep it.'},fail)}catch(e){fail()}return false},
   import:b=>{let d;try{d=JSON.parse(document.getElementById('io').value);if(d.v!==1||!Array.isArray(d.programs)||!Array.isArray(d.sessions)||!d.set?.rec)throw 0}catch(e){document.querySelector('[role=status]').textContent='That is not a Lift Log backup. Paste the whole copied text.';return false}
-    if(!sure(b))return false;S=d;fill();UI.io='';UI.msg='Backup restored.'},
-  reset:b=>{if(!sure(b))return false;S=seed();fill();logSched();stopTimer();UI.msg='All data reset.'}
+    if(!sure(b))return false;S=d;fill();lastCfg=cfgStr();S.cfgTs=Date.now();UI.io='';UI.msg='Backup restored.'},
+  reset:b=>{if(!sure(b))return false;S=seed();fill();setSyn(null);syncMsg='';lastCfg=cfgStr();logSched();stopTimer();UI.msg='All data reset. Sync was disconnected.'}
 };
 function toggleDay(list,b){const x=list.find(p=>p.id===b.dataset.id),d=+b.dataset.d;x.days=x.days.includes(d)?x.days.filter(v=>v!==d):[...x.days,d].sort();logSched()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(ACT[b.dataset.act](b)===false)return;save();render()});
@@ -516,13 +596,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
   if(d.set){const[i,j,k]=d.set.split(',');S.active.ex[i].sets[j][k]=num(v)}
   else if(d.wnote!==undefined){const x=S.active.ex[d.wnote];x.note=v;const it=S.programs.find(p=>p.id===S.active.programId)?.items.find(i=>i.id===x.itemId);if(it)it.note=v}
-  else if(d.daily){const day=sheetCtx?.kind==='finish'?S.sessions.find(s=>s.id===sheetCtx.id).date:ymd();(S.daily[day]||(S.daily[day]={}))[d.daily]=num(v)}
-  else if(d.steps){(S.daily[d.steps]||(S.daily[d.steps]={})).steps=num(v)}
+  else if(d.daily){const day=sheetCtx?.kind==='finish'?S.sessions.find(s=>s.id===sheetCtx.id).date:ymd();(S.daily[day]||(S.daily[day]={}))[d.daily]=num(v);stamp('d:'+day)}
+  else if(d.steps){(S.daily[d.steps]||(S.daily[d.steps]={})).steps=num(v);stamp('d:'+d.steps)}
   else if(d.meal){draft[d.meal]=d.meal==='name'?v:num(v);return}
   else if(d.goal){S.goals[d.goal]=num(v)}
   else if(d.gem){setGem({[d.gem]:v.trim()});return}
   else if(t.id==='m_hint'){draft.hint=v;return}
-  else if(d.body){const n=num(v);if(d.body==='height')S.profile.height=n;else if(n==='')delete S.weights[ymd()];else S.weights[ymd()]=n}
+  else if(d.body){const n=num(v);if(d.body==='height')S.profile.height=n;else{S.weights[ymd()]=n===''?null:n;stamp('w:'+ymd())}}
   else if(d.fin){S.sessions.find(s=>s.id===sheetCtx.id)[d.fin]=num(v)}
   else if(d.prog){S.programs.find(p=>p.id===UI.prog)[d.prog]=v}
   else if(d.item){const[i,k]=d.item.split(',');S.programs.find(p=>p.id===UI.prog).items[i][k]=k==='note'?v:Math.min(10,Math.round(+num(v)||0))}
@@ -537,6 +617,9 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
 document.addEventListener('change',e=>{if((e.target.id==='f_cam'||e.target.id==='f_lib')&&e.target.files[0]){loadPhoto(e.target.files[0]);e.target.value=''}});
 document.addEventListener('toggle',e=>{if(e.target.id==='stepsd')UI.stepsOpen=e.target.open},true);
 save();render();
+if(syn())sync();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syn())sync()});
+addEventListener('online',()=>{if(syn())sync(true)});
 setInterval(()=>{if(UI.tab==='body'&&sheetEl.hidden&&document.activeElement?.tagName!=='INPUT')render()},60000);
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>

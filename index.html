@@ -1,62 +1,82 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Lift Log"><meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACeklEQVR4Xu3cwU0bQRTH4U3ECbmNFEAhdMM5FdANBVAIbVicOSAhpGTt9197ZmfM913zILOjp5+lZGFZAAAAAAAAAAAAAAAAAAAAAACA6/l1vW91fX9enta+6dvj8/X/vpZmfJbfLS/kIiduc1nO/OloJn2WQZfj9G1+qsyMoHLOykx/Iy5H/abqk3upn7A+2c1wy5HeUTrfU3q2dL614ZaDcVgOVlkOLAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKw6q7P3cz4BuUI9r23HuWY9A3K3e1+b82Xo/J2U2Xmp6ncSWXmEm2Xo376+uRPUL+N+uQGDZcjPXc6f6vSe0jn6xouB7OzHKyyHFgOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlINcpx+kLjoe3x9e/xaHvxyP7+mX9LHtWTZ8VSM+VvCxQk45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHubH+y/5wuN/wWzUPh/v8wXvY9iwbvqoRHyv4WCGnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykGuYTneHp+j86Tztyq9h3S+ruFyLEtw7nZPOKP6bdQnN2i7HMX9aPqEk6rcSWXmEs2X4+x+tH7CeZ2+mQ731ukHqTs8yU3a9956lINJWQ78Owc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSGK0f6BkM631N6tnS+teGW4+ybY9+Ndpv/qp+wPtnNiMtR3I8Bb/O/KueszPQ36HKc3Y8xb3PN7m+DAgAAAAAAAAAAAAAAAAAAAADQzQeT7YGA76hJ/AAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Lift Log"><meta name="theme-color" content="#0D0E10"><meta name="color-scheme" content="light dark">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC8ElEQVR4Xu3cMU4cQRCG0cEiBUHIHs6XIPApfAkSbraEXIGAAEtmdusf6J7u5b3UtXJPq/Rh4YGrm9u7BT7zy7WwxnJgOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoB7nr/CP9/P77uvaXPT3e9zvHd5jxWcb9snLiNpflzJ+OZtJnGXQ5Tt/mu8rMCCrnrMz0N+Jy1G+qPrmX+gnrk90MtxzpHaXzPaVnS+dbG245GIflYJXlwHKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHqzq9QzrjG5Qj2PfeepRj0jcod7f7vTVfjsrbTZWZn6ZyJ5WZr2i7HPXT1yd/gvpt1Cc3aLgc6bnT+UuV3kM6X9dwOZid5cA3wcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsrBqk4/SF30cjz+eS7Ofng5HuPPdLHtWTZ8qhHlwL85yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgN9Z/2T8cDht+q+bD4ZA/eA/bnmXDpxrxZQVfVsgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBrWI6nx/voPOn8pUrvIZ2va7gcyxKcu90Tzqh+G/XJDdouR3E/mj7hpCp3Upn5iubLcXY/Wj/hvE7fTId76/SD1B2e5CLte289ysGkLAe+z0FOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoB7nhypG+wZDO95SeLZ1vbbjlOPvm2L9Gu83/1U9Yn+xmxOUo7seAt/mpyjkrM/0Nuhxn92PM21yz+9ug21zd3N5t+yQXb9xysDvLwSrLgeUgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug9wbSkWB+1oj4oIAAAAASUVORK5CYII=">
 <style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Lift Log</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A dark gym tracking app: weekly workout programs, set and weight logging with rest timer, muscle recovery body map, year calendar of trained and missed days, progress charts and cardio log. Also a workout tracker or training diary.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
 <style>
-/* single dark look: one phone column, bottom tabs; two columns on iPad */
-:root{color-scheme:dark;--bg:#000;--s1:#131316;--s2:#1e1e23;--line:#2c2c33;--fg:#f4f4f6;--mut:#9a9aa4;--go:#25b374;--warn:#ff9a1f;--bad:#ff453a;--body:#2a2a30;--mus:#47474f;
---head:'Barlow Semi Condensed',system-ui,sans-serif;--text:'Barlow',system-ui,sans-serif}
+/* gym floor: rubber black or chalk white, plate-blue accent, stamped numerals. One phone column with a tab bar, two columns on iPad. */
+:root{--bg:#F0F2F4;--s1:#FFFFFF;--s2:#E6E9ED;--line:#D8DDE2;--fg:#0F1214;--mut:#5A6570;--accent:#2358E8;--on-accent:#FFFFFF;
+--go:#12915A;--on-go:#FFFFFF;--warn:#F08A00;--on-warn:#1C0F00;--bad:#E5332A;--on-bad:#FFFFFF;--body:#CFD4DA;--mus:#B7BEC7;
+--navbg:rgba(255,255,255,.92);--scrim:rgba(15,18,20,.55);--shadow:0 1px 2px rgba(15,18,20,.05),0 10px 30px rgba(15,18,20,.06);
+--text:'IBM Plex Sans Thai','Noto Sans SC',system-ui,-apple-system,sans-serif;--num:'Big Shoulders Display','IBM Plex Sans Thai',system-ui,sans-serif;color-scheme:light}
+:root[lang="zh-Hans"]{--text:'IBM Plex Sans Thai','Noto Sans SC',system-ui,-apple-system,sans-serif}
+:root[lang="zh-Hant"]{--text:'IBM Plex Sans Thai','Noto Sans TC',system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0E10;--s1:#17191C;--s2:#222529;--line:#2E3237;--fg:#F3F4F6;--mut:#9AA2AC;--accent:#6B9BFF;--on-accent:#071533;
+--go:#2BC07C;--on-go:#04170D;--warn:#FF9A1F;--bad:#FF453A;--on-bad:#2A0503;--body:#272A2F;--mus:#444950;--navbg:rgba(13,14,16,.92);--scrim:rgba(0,0,0,.7);--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0E10;--s1:#17191C;--s2:#222529;--line:#2E3237;--fg:#F3F4F6;--mut:#9AA2AC;--accent:#6B9BFF;--on-accent:#071533;
+--go:#2BC07C;--on-go:#04170D;--warn:#FF9A1F;--bad:#FF453A;--on-bad:#2A0503;--body:#272A2F;--mus:#444950;--navbg:rgba(13,14,16,.92);--scrim:rgba(0,0,0,.7);--shadow:none;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--text);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 150px}
-main{max-width:900px;margin:0 auto}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:34px}h2{font-size:22px}h3{font-size:19px}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--text);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 170px}
+main{max-width:920px;margin:0 auto}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.25;text-wrap:balance}
+h1{font-size:32px;letter-spacing:-.015em}h2{font-size:21px}h3{font-size:17px}
 .mut{color:var(--mut);font-size:14px}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
-.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:10px 0 18px;flex-wrap:wrap}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:720px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-.card{background:var(--s1);border-radius:18px;padding:16px;min-width:0}
+.card{background:var(--s1);border-radius:24px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+button.card{display:block;width:100%;text-align:left;font-weight:400;min-height:0;background:var(--s1);color:var(--fg)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{background:var(--s2);border:0;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
-button.pri{background:var(--fg);color:var(--bg)}
-button.wide{width:100%}button.bad{color:var(--bad)}button.sm{min-height:36px;padding:6px 11px;font-size:14px}
-button.on{background:var(--fg);color:var(--bg)}
-:focus-visible{outline:2px solid var(--go);outline-offset:2px}
-input,select,textarea{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0}
-textarea{resize:vertical;min-height:44px}
-label{display:block;font-size:13px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;color:var(--fg)}
+button{background:var(--s2);border:0;border-radius:14px;padding:11px 16px;min-height:46px;cursor:pointer;font-weight:600;transition:transform .08s}
+button:active{transform:scale(.97)}
+button.pri,button.on{background:var(--accent);color:var(--on-accent)}
+button.wide{width:100%}button.bad{color:var(--bad)}button.sm{min-height:38px;padding:7px 13px;font-size:14px;border-radius:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{background:var(--s2);border:2px solid transparent;border-radius:12px;padding:10px 12px;width:100%;min-width:0;color:var(--fg)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+textarea{resize:vertical;min-height:46px}
+label{display:block;font-size:13px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:5px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.set{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center;margin-top:8px;text-align:center}
-.set input{text-align:center;font-family:var(--head);font-size:21px;font-variant-numeric:tabular-nums}
-.set .tag{font-family:var(--head);color:var(--mut);font-size:18px}.set .tag.w{color:var(--warn)}
-.set button{padding:0;font-size:20px;color:var(--mut)}.set button.done{background:var(--go);color:#00150b}
-.sethead{font-size:12px;color:var(--mut);margin-top:12px}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,12,.96);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
-nav button{flex:1;max-width:140px;background:none;color:var(--mut);font-size:13px;padding:6px 2px}
-nav button.on{background:var(--s2);color:var(--fg)}
-#timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:8px 12px;display:flex;align-items:center;gap:8px;z-index:6}
-#timer b{font:700 30px var(--head);flex:1;font-variant-numeric:tabular-nums}
-#sheet{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:8;display:flex;align-items:flex-end;justify-content:center;padding-top:calc(24px + env(safe-area-inset-top,0px))}
-#sheet>div{background:var(--s1);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:100%;overflow:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.prog{height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin:-4px 0 16px}.prog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s}
+.set{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 56px;gap:8px;align-items:center;margin-top:8px;text-align:center}
+.set input{height:54px;text-align:center;font:800 30px var(--num);letter-spacing:.02em;font-variant-numeric:tabular-nums;padding:0 6px}
+.set .tag{width:30px;height:30px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font:700 17px var(--num);color:var(--mut)}
+.set .tag.w{background:none;border:2px solid var(--warn);color:var(--warn)}
+.set button{height:54px;width:56px;padding:0;font-size:22px;color:var(--mut)}.set button.done{background:var(--go);color:var(--on-go)}
+.sethead{font-size:12px;color:var(--mut);margin-top:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));z-index:5}
+nav button{flex:1 1 0;min-width:0;max-width:120px;background:none;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;min-height:50px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{background:none;color:var(--accent)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--fg);color:var(--bg);border-radius:18px;padding:8px 10px 8px 16px;display:flex;align-items:center;gap:8px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#timer b{font:800 34px var(--num);flex:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#timer button{background:rgba(127,127,127,.28);color:inherit}
+#sheet{position:fixed;inset:0;background:var(--scrim);z-index:8;display:flex;align-items:flex-end;justify-content:center;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+#sheet>div{background:var(--s1);border-radius:28px 28px 0 0;width:100%;max-width:640px;max-height:100%;overflow:auto;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .bodies{display:flex;gap:8px;justify-content:center}.bodies figure{margin:0;flex:1;max-width:220px;text-align:center}.bodies svg{width:100%;height:auto}
-.m{fill:var(--mus);stroke:#000;stroke-width:1.5;cursor:pointer}.m.o{fill:var(--warn)}.m.r{fill:var(--bad)}.m.sel{stroke:#fff;stroke-width:2.5}
+.m{fill:var(--mus);stroke:var(--s1);stroke-width:1.5;cursor:pointer}.m.o{fill:var(--warn)}.m.r{fill:var(--bad)}.m.sel{stroke:var(--fg);stroke-width:2.5}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--mus)}
-.chip{display:inline-block;border-radius:20px;padding:2px 10px;background:var(--s2);font-size:13px}.chip.r{background:var(--bad);color:#1a0200}.chip.o{background:var(--warn);color:#1c0f00}.chip.g{background:var(--go);color:#00150b}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;background:var(--s2);font-size:13px;font-weight:500}
+.chip.r{background:var(--bad);color:var(--on-bad)}.chip.o{background:var(--warn);color:var(--on-warn)}.chip.g{background:var(--go);color:var(--on-go)}
 .heat{overflow-x:auto;padding-bottom:6px}
 .months,.cells{display:grid;grid-auto-flow:column;grid-auto-columns:14px;gap:3px;width:max-content}
 .months span{font-size:11px;color:var(--mut);white-space:nowrap;width:14px;height:16px}
 .cells{grid-template-rows:repeat(7,14px)}
 .cells button{min-height:0;height:14px;width:14px;padding:0;border-radius:3px;background:transparent;border:1px solid var(--line)}
-.cells button.t{background:var(--go);border-color:var(--go)}.cells button.x{background:#ff5a2f;border-color:#ff5a2f}.cells button.td{outline:2px solid #fff}
-.big{font:700 38px var(--head);font-variant-numeric:tabular-nums;line-height:1}
+.cells button.t{background:var(--go);border-color:var(--go)}.cells button.x{background:#FF5A2F;border-color:#FF5A2F}.cells button.td{outline:2px solid var(--fg)}
+.big{font:800 40px/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.grid .big{font-size:30px;overflow-wrap:anywhere}
 .list>div{border-top:1px solid var(--line);padding:10px 0}.list>div:first-child{border-top:0}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 svg text{fill:var(--mut);font:11px var(--text)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <main id="app"></main>
 <div id="timer" hidden><b></b><button class="sm" data-act="tplus">+15s</button><button class="sm" data-act="tstop">Skip</button></div>
@@ -64,8 +84,352 @@ svg text{fill:var(--mut);font:11px var(--text)}
 <nav id="nav"></nav>
 <script>
 'use strict';
-const KEY='liftlog.v1', DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KEY='liftlog.v1', PREF='liftlog.prefs';
+let DAYS,MON,LANG='en',P={lang:'',theme:'system'};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PREF)||'{}'))}catch(e){}
+const saveP=()=>{try{localStorage.setItem(PREF,JSON.stringify(P))}catch(e){}};
+const LANGS=[['en','English'],['th','ไทย'],['zh-Hans','简体中文'],['zh-Hant','繁體中文']];
+function detectLang(){const x=String(navigator.language||'en').toLowerCase();if(x.startsWith('th'))return'th';if(x.startsWith('zh'))return/hant|tw|hk|mo/.test(x)?'zh-Hant':'zh-Hans';return'en'}
+LANG=LANGS.some(l=>l[0]===P.lang)?P.lang:detectLang();
+document.documentElement.lang=LANG;
+const DAYL={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],th:['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],'zh-Hans':['周日','周一','周二','周三','周四','周五','周六'],'zh-Hant':['週日','週一','週二','週三','週四','週五','週六']};
+const MONL={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],th:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.']};
+MONL['zh-Hans']=MONL['zh-Hant']=Array.from({length:12},(_,i)=>(i+1)+'月');
+DAYS=DAYL[LANG];MON=MONL[LANG];
+/* Every English string in the app is the key; other languages are looked up here. Strings with {0} match as patterns. */
+const RAW=`Monday to Sunday|จันทร์ถึงอาทิตย์|周一至周日|週一至週日
+Back muscles|กล้ามเนื้อด้านหลัง|背面肌肉|背面肌肉
+Front muscles|กล้ามเนื้อด้านหน้า|正面肌肉|正面肌肉
+clear after|หายหลัง|恢复于|恢復於
+red until|แดงถึง|红色至|紅色至
+hours|ชั่วโมง|小时|小時
+Today|วันนี้|今天|今天
+Workout|ออกกำลังกาย|训练|訓練
+Programs|โปรแกรม|计划|計劃
+Food|อาหาร|饮食|飲食
+Body|ร่างกาย|身体|身體
+History|ประวัติ|记录|紀錄
+Settings|ตั้งค่า|设置|設定
+Chest|หน้าอก|胸部|胸部
+Shoulders|ไหล่|肩部|肩部
+Rear delts|ไหล่หลัง|肩后束|肩後束
+Biceps|ไบเซปส์|肱二头肌|肱二頭肌
+Triceps|ไตรเซปส์|肱三头肌|肱三頭肌
+Forearms|ปลายแขน|前臂|前臂
+Abs|หน้าท้อง|腹肌|腹肌
+Upper back|หลังส่วนบน|上背|上背
+Lats|ปีกหลัง|背阔肌|背闊肌
+Lower back|หลังส่วนล่าง|下背|下背
+Glutes|ก้น|臀部|臀部
+Quads|ต้นขาหน้า|股四头肌|股四頭肌
+Hamstrings|ต้นขาหลัง|腘绳肌|膕繩肌
+Calves|น่อง|小腿|小腿
+Finished|เสร็จแล้ว|已完成|已完成
+No exercises yet|ยังไม่มีท่า|还没有动作|還沒有動作
+Start workout|เริ่มออกกำลังกาย|开始训练|開始訓練
+Rest day|วันพัก|休息日|休息日
+Nothing scheduled. You can still start any program below.|ไม่มีโปรแกรมในวันนี้ แต่ยังเริ่มโปรแกรมด้านล่างได้|今天没有安排。你仍可开始下方任意计划。|今天沒有安排。你仍可開始下方任一計劃。
+Scheduled cardio|คาร์ดิโอตามตาราง|计划中的有氧|預定的有氧
+Log|บันทึก|记录|記錄
+Watch data today|ข้อมูลจากนาฬิกาวันนี้|今日手表数据|今日手錶資料
+Steps|ก้าว|步数|步數
+Calories burned|แคลอรี่ที่เผาผลาญ|消耗热量|消耗熱量
+From the Health shortcut (one line per day: date,steps,kcal)|จากคำสั่งลัด Health (หนึ่งบรรทัดต่อวัน: วันที่,ก้าว,แคล)|来自健康快捷指令（每天一行：日期,步数,千卡）|來自健康捷徑（每天一行：日期,步數,千卡）
+Paste from clipboard|วางจากคลิปบอร์ด|从剪贴板粘贴|從剪貼簿貼上
+Import text above|นำเข้าข้อความด้านบน|导入上方文字|匯入上方文字
+Nothing to import. Run the shortcut first, or paste into the box and tap Import.|ไม่มีข้อมูลให้นำเข้า รันคำสั่งลัดก่อน หรือวางในกล่องแล้วกดนำเข้า|没有可导入的内容。请先运行快捷指令，或粘贴到输入框后点按导入。|沒有可匯入的內容。請先執行捷徑，或貼到輸入框後點按匯入。
+Clipboard access was refused. Paste into the box and tap Import.|ไม่ได้รับอนุญาตให้อ่านคลิปบอร์ด วางในกล่องแล้วกดนำเข้า|剪贴板访问被拒绝。请粘贴到输入框后点按导入。|剪貼簿存取被拒絕。請貼到輸入框後點按匯入。
+Paste into the box and tap Import.|วางในกล่องแล้วกดนำเข้า|请粘贴到输入框后点按导入。|請貼到輸入框後點按匯入。
+No lines like 2026-12-12,8500,420 found.|ไม่พบบรรทัดรูปแบบ 2026-12-12,8500,420|没有找到类似 2026-12-12,8500,420 的行。|找不到類似 2026-12-12,8500,420 的行。
+Start another|เริ่มโปรแกรมอื่น|开始其他计划|開始其他計劃
++ Cardio|+ คาร์ดิโอ|+ 有氧|+ 有氧
+Cancel workout|ยกเลิก|取消训练|取消訓練
+{0} · {1} of {2} sets done|{0} · เสร็จ {1} จาก {2} เซ็ต|{0} · 已完成 {1}/{2} 组|{0} · 已完成 {1}/{2} 組
+Filled from {0}|ใช้ค่าจาก {0}|沿用 {0} 的数据|沿用 {0} 的資料
+Set|เซ็ต|组|組
+Reps|ครั้ง|次数|次數
+Done|เสร็จ|完成|完成
++ Warm-up|+ วอร์ม|+ 热身|+ 熱身
++ Set|+ เซ็ต|+ 一组|+ 一組
+Remove last|ลบเซ็ตท้าย|删除最后一组|刪除最後一組
++ Add exercise for today|+ เพิ่มท่าสำหรับวันนี้|+ 添加今天的动作|+ 新增今天的動作
+Finish workout|จบการออกกำลังกาย|完成训练|完成訓練
+Tap ✓ on at least one set before finishing.|กด ✓ อย่างน้อยหนึ่งเซ็ตก่อนจบ|结束前请至少勾选一组。|結束前請至少勾選一組。
+Note to self: seat height, angle…|โน้ตถึงตัวเอง: ระดับเบาะ มุม…|给自己的备注：座椅高度、角度…|給自己的備註：座椅高度、角度…
+Note|โน้ต|备注|備註
+Weight in kg|น้ำหนัก (kg)|重量 (kg)|重量 (kg)
+Mark set done|ทำเครื่องหมายว่าเสร็จ|标记本组完成|標記本組完成
+also|รวมถึง|兼练|兼練
+None|ไม่มี|无|無
+Last time every real set reached {0} reps. Try {1} kg.|ครั้งก่อนทำครบ {0} ครั้งทุกเซ็ตจริง ลอง {1} kg|上次每个正式组都达到 {0} 次。试试 {1} kg。|上次每個正式組都達到 {0} 次。試試 {1} kg。
+Edit program|แก้ไขโปรแกรม|编辑计划|編輯計劃
+Changes save automatically|บันทึกอัตโนมัติ|修改会自动保存|修改會自動儲存
+Program name|ชื่อโปรแกรม|计划名称|計劃名稱
+Gym (weights are remembered per gym)|ยิม (จำน้ำหนักแยกตามยิม)|健身房（按健身房分别记住重量）|健身房（依健身房分別記住重量）
+Repeats every week on|ทำซ้ำทุกสัปดาห์ในวัน|每周重复于|每週重複於
+Warm-up sets|เซ็ตวอร์ม|热身组数|熱身組數
+Real sets|เซ็ตจริง|正式组数|正式組數
+Note to self|โน้ตถึงตัวเอง|给自己的备注|給自己的備註
+Remove|ลบ|移除|移除
++ Add exercise|+ เพิ่มท่า|+ 添加动作|+ 新增動作
+Delete program|ลบโปรแกรม|删除计划|刪除計劃
+Move up|ย้ายขึ้น|上移|上移
+Move down|ย้ายลง|下移|下移
+Your weekly plan|แผนประจำสัปดาห์ของคุณ|你的每周计划|你的每週計劃
+No fixed day|ไม่กำหนดวัน|不固定日期|不固定日期
++ New program|+ โปรแกรมใหม่|+ 新建计划|+ 新增計劃
+{0} · {1} exercises|{0} · {1} ท่า|{0} · {1} 个动作|{0} · {1} 個動作
+Exercises|ท่าออกกำลังกาย|动作库|動作庫
+What each movement trains|แต่ละท่าฝึกส่วนไหน|每个动作练哪里|每個動作練哪裡
+Search exercises|ค้นหาท่า|搜索动作|搜尋動作
+Search|ค้นหา|搜索|搜尋
+Muscle|กล้ามเนื้อ|肌肉|肌肉
+All muscles|ทุกส่วน|全部肌肉|全部肌肉
++ Create my own exercise|+ สร้างท่าของฉันเอง|+ 创建自定义动作|+ 建立自訂動作
+Delete|ลบ|删除|刪除
+In use, cannot delete|ใช้งานอยู่ ลบไม่ได้|使用中，无法删除|使用中，無法刪除
+No match. Try another word or create your own.|ไม่พบ ลองคำอื่นหรือสร้างเอง|没有匹配项。换个词或自己创建。|沒有符合項目。換個詞或自行建立。
+Main: {0} · Also: {1}|หลัก: {0} · รอง: {1}|主要：{0} · 辅助：{1}|主要：{0} · 輔助：{1}
+Main: {0}|หลัก: {0}|主要：{0}|主要：{0}
+Cardio|คาร์ดิโอ|有氧|有氧
+Pick weekly days or log any time|เลือกวันประจำสัปดาห์หรือบันทึกเมื่อไรก็ได้|选择每周日期，或随时记录|選擇每週日期，或隨時記錄
+Edit|แก้ไข|编辑|編輯
++ New cardio type|+ คาร์ดิโอชนิดใหม่|+ 新增有氧类型|+ 新增有氧類型
+{0} turn orange for {1}h|{0} จะเป็นสีส้มนาน {1} ชม.|{0} 会变橙色，持续 {1} 小时|{0} 會變橙色，持續 {1} 小時
+No muscle colour|ไม่แสดงสีบนกล้ามเนื้อ|不显示肌肉颜色|不顯示肌肉顏色
+Add exercise|เพิ่มท่า|添加动作|新增動作
+Search, e.g. press or cable|ค้นหา เช่น press หรือ cable|搜索，例如 press 或 cable|搜尋，例如 press 或 cable
+Add|เพิ่ม|添加|新增
+Close|ปิด|关闭|關閉
+New exercise|ท่าใหม่|新动作|新動作
+Name|ชื่อ|名称|名稱
+Equipment|อุปกรณ์|器械|器材
+Main muscles|กล้ามเนื้อหลัก|主要肌肉|主要肌肉
+Helper muscles|กล้ามเนื้อรอง|辅助肌肉|輔助肌肉
+Save exercise|บันทึกท่า|保存动作|儲存動作
+Add a name and at least one main muscle.|ใส่ชื่อและกล้ามเนื้อหลักอย่างน้อยหนึ่งส่วน|请填写名称并至少选择一个主要肌肉。|請填寫名稱並至少選擇一個主要肌肉。
+Edit cardio|แก้ไขคาร์ดิโอ|编辑有氧|編輯有氧
+New cardio type|คาร์ดิโอชนิดใหม่|新增有氧类型|新增有氧類型
+Muscles that turn orange|กล้ามเนื้อที่เป็นสีส้ม|变橙色的肌肉|變橙色的肌肉
+Hours they stay orange|ชั่วโมงที่คงสีส้ม|保持橙色的小时数|保持橙色的小時數
+Save|บันทึก|保存|儲存
+Delete type|ลบชนิดนี้|删除类型|刪除類型
+Log cardio|บันทึกคาร์ดิโอ|记录有氧|記錄有氧
+Activity|กิจกรรม|项目|項目
+Minutes|นาที|分钟|分鐘
+Distance|ระยะทาง|距离|距離
+Save cardio|บันทึกคาร์ดิโอ|保存有氧|儲存有氧
+Enter how many minutes you did.|ใส่จำนวนนาทีที่ทำ|请输入运动分钟数。|請輸入運動分鐘數。
+Daily goals|เป้าหมายรายวัน|每日目标|每日目標
+Leave a box empty to track it without a goal.|เว้นว่างไว้ถ้าไม่ต้องการตั้งเป้า|留空则只记录不设目标。|留空則只記錄不設目標。
+Workout finished|จบการออกกำลังกาย|训练完成|訓練完成
+sets|เซ็ต|组|組
+kg lifted (weight × reps)|kg ที่ยกรวม (น้ำหนัก × ครั้ง)|总举重 kg（重量 × 次数）|總舉重 kg（重量 × 次數）
+minutes|นาที|分钟|分鐘
+Front|ด้านหน้า|正面|正面
+Back|ด้านหลัง|背面|背面
+Main|หลัก|主要|主要
+Also worked|รองลงมา|同时刺激|同時刺激
+From your watch|จากนาฬิกา|来自手表|來自手錶
+Workout kcal|แคลอรี่ออกกำลังกาย|训练热量|訓練熱量
+Steps today|ก้าววันนี้|今日步数|今日步數
+New personal bests|สถิติใหม่|新的个人纪录|新的個人紀錄
+New best|สถิติใหม่|新纪录|新紀錄
+Recovery right now|สภาพการฟื้นตัวตอนนี้|当前恢复情况|目前恢復狀況
+Not trained / recovered|ไม่ได้เล่น / ฟื้นตัวแล้ว|未训练 / 已恢复|未訓練 / 已恢復
+A bit tired, OK to train|ล้านิดหน่อย เล่นต่อได้|稍有疲劳，可以练|稍有疲勞，可以練
+Rest|ต้องพัก|需要休息|需要休息
+Ready to train.|พร้อมเล่น|可以训练。|可以訓練。
+Fully recovered in {0}, red for another {1}.|ฟื้นตัวเต็มที่ใน {0} (สีแดงอีก {1})|{0} 后完全恢复（红色再持续 {1}）|{0} 後完全恢復（紅色再持續 {1}）
+Fully recovered in {0}.|ฟื้นตัวเต็มที่ใน {0}|{0} 后完全恢复。|{0} 後完全恢復。
+Last trained {0}|เล่นล่าสุด {0}|上次训练 {0}|上次訓練 {0}
+{0} left|เหลืออีก {0}|还剩 {0}|還剩 {0}
+All muscles are fresh. Finish a workout and the muscles you trained light up here.|ทุกส่วนพร้อมแล้ว เมื่อจบการออกกำลังกาย ส่วนที่เล่นจะขึ้นสีที่นี่|所有肌肉都已恢复。完成训练后，练过的肌肉会在这里亮起。|所有肌肉都已恢復。完成訓練後，練過的肌肉會在這裡亮起。
+My stats|ข้อมูลของฉัน|我的数据|我的資料
+Height|ส่วนสูง|身高|身高
+Weight today|น้ำหนักวันนี้|今日体重|今日體重
+Enter your weight now and then to see how it changes.|ใส่น้ำหนักเป็นครั้งคราวเพื่อดูว่าเปลี่ยนไปอย่างไร|偶尔输入体重，查看变化。|偶爾輸入體重，查看變化。
+Rest days are not counted as missed|วันพักไม่นับว่าข้าม|休息日不算漏练|休息日不算漏練
+Week|สัปดาห์|周|週
+Calendar|ปฏิทิน|日历|日曆
+Progress|ความก้าวหน้า|进步|進步
+Heaviest real set per workout|เซ็ตจริงที่หนักที่สุดในแต่ละครั้ง|每次训练最重的正式组|每次訓練最重的正式組
+Previous year|ปีก่อนหน้า|上一年|上一年
+Next year|ปีถัดไป|下一年|下一年
+Trained|เล่นแล้ว|已训练|已訓練
+Missed|ข้าม|漏练|漏練
+Trained: {0} · Missed: {1}|เล่น {0} · ข้าม {1}|已练 {0} · 漏练 {1}|已練 {0} · 漏練 {1}
+Missed: something was scheduled and nothing was logged.|ข้าม: มีตารางแต่ไม่ได้บันทึก|漏练：有安排但没有记录。|漏練：有安排但沒有記錄。
+Nothing logged on this day.|ไม่มีบันทึกในวันนี้|这一天没有记录。|這一天沒有記錄。
+{0}, trained|{0} เล่นแล้ว|{0}，已训练|{0}，已訓練
+{0}, missed|{0} ข้าม|{0}，漏练|{0}，漏練
+{0} min · {1} km · {2} kcal|{0} นาที · {1} กม. · {2} kcal|{0} 分钟 · {1} km · {2} kcal|{0} 分鐘 · {1} km · {2} kcal
+{0} min · {1} km|{0} นาที · {1} กม.|{0} 分钟 · {1} km|{0} 分鐘 · {1} km
+{0} min · {1} kcal|{0} นาที · {1} kcal|{0} 分钟 · {1} kcal|{0} 分鐘 · {1} kcal
+{0} min|{0} นาที|{0} 分钟|{0} 分鐘
+This week|สัปดาห์นี้|本周|本週
+Last week|สัปดาห์ที่แล้ว|上周|上週
+{0} to {1}|{0} ถึง {1}|{0} 至 {1}|{0} 至 {1}
+Previous week|สัปดาห์ก่อนหน้า|上一周|上一週
+Next week|สัปดาห์ถัดไป|下一周|下一週
+planned days done|วันที่ทำตามแผน|已完成计划日|已完成計劃日
+days trained|วันที่เล่น|训练天数|訓練天數
+Days trained|วันที่เล่น|训练天数|訓練天數
+Volume|ปริมาณรวม|总训练量|總訓練量
+Lifting time|เวลายกเวท|力量训练时间|重訓時間
+Cardio time|เวลาคาร์ดิโอ|有氧时间|有氧時間
+Cardio distance|ระยะคาร์ดิโอ|有氧距离|有氧距離
+Workout calories|แคลอรี่ออกกำลังกาย|训练热量|訓練熱量
+Daily calories burned|แคลอรี่ที่เผาผลาญรายวัน|每日消耗热量|每日消耗熱量
+Same as week before|เท่ากับสัปดาห์ก่อน|与上周相同|與上週相同
+{0} vs week before|{0} เทียบกับสัปดาห์ก่อน|较上周 {0}|較上週 {0}
+Steps per day|ก้าวรายวัน|每日步数|每日步數
+Average {0} · Best {1}|เฉลี่ย {0} · สูงสุด {1}|平均 {0} · 最高 {1}|平均 {0} · 最高 {1}
+No steps entered this week.|ยังไม่ได้ใส่ก้าวในสัปดาห์นี้|本周还没有输入步数。|本週還沒有輸入步數。
+This week shown|สัปดาห์ที่แสดง|所选周|所選週
+Week before|สัปดาห์ก่อน|前一周|前一週
+Enter or edit steps|ใส่หรือแก้ก้าว|输入或修改步数|輸入或修改步數
+Update graph|อัปเดตกราฟ|更新图表|更新圖表
+Daily step goal|เป้าหมายก้าวต่อวัน|每日步数目标|每日步數目標
+Goal|เป้าหมาย|目标|目標
+Goal {0}|เป้า {0}|目标 {0}|目標 {0}
+Sets per muscle|จำนวนเซ็ตต่อกล้ามเนื้อ|各肌肉组数|各肌肉組數
+Main muscle counts 1 per real set, helper muscle counts half.|กล้ามเนื้อหลักนับ 1 ต่อเซ็ตจริง กล้ามเนื้อรองนับครึ่ง|主要肌肉每个正式组计 1，辅助肌肉计 0.5。|主要肌肉每個正式組計 1，輔助肌肉計 0.5。
+Not trained: {0}|ยังไม่ได้เล่น: {0}|未训练：{0}|未訓練：{0}
+Every muscle got some work.|ทุกส่วนได้เล่นแล้ว|每个肌肉都练到了。|每個肌肉都練到了。
+No lifting logged this week.|สัปดาห์นี้ยังไม่มีบันทึกการยกเวท|本周还没有力量训练记录。|本週還沒有重訓記錄。
+Latest|ล่าสุด|最近|最近
+Best|ดีที่สุด|最佳|最佳
+Exercise|ท่า|动作|動作
+Your weight chart appears here after you finish your first workout.|กราฟน้ำหนักจะแสดงที่นี่หลังจบการออกกำลังกายครั้งแรก|完成第一次训练后，重量图表会显示在这里。|完成第一次訓練後，重量圖表會顯示在這裡。
+No real-set weight recorded yet.|ยังไม่มีน้ำหนักเซ็ตจริง|还没有正式组重量记录。|還沒有正式組重量記錄。
+Estimates from photos, check before saving|ประเมินจากรูป ตรวจก่อนบันทึก|根据照片估算，保存前请核对|根據照片估算，儲存前請核對
+Previous day|วันก่อนหน้า|前一天|前一天
+Next day|วันถัดไป|后一天|後一天
+Calories|แคลอรี่|热量|熱量
+Protein|โปรตีน|蛋白质|蛋白質
+Carbs|คาร์โบไฮเดรต|碳水|碳水
+Fat|ไขมัน|脂肪|脂肪
+Fiber|ไฟเบอร์|膳食纤维|膳食纖維
+Set daily goals|ตั้งเป้าหมายรายวัน|设置每日目标|設定每日目標
+Take photo|ถ่ายรูป|拍照|拍照
+Choose photo|เลือกรูป|选择照片|選擇照片
+Type it in|พิมพ์เอง|手动输入|手動輸入
+Saved meals, tap to add|เมนูที่บันทึกไว้ แตะเพื่อเพิ่ม|已保存的餐点，点按添加|已儲存的餐點，點按新增
+Remove saved meal {0}|ลบเมนูที่บันทึก {0}|移除已保存餐点 {0}|移除已儲存餐點 {0}
+No meals logged for this day.|ยังไม่มีมื้ออาหารในวันนี้|这天还没有记录餐点。|這天還沒有記錄餐點。
+Add meal|เพิ่มมื้ออาหาร|添加餐点|新增餐點
+Extra details (helps accuracy)|รายละเอียดเพิ่มเติม (ช่วยให้แม่นขึ้น)|补充说明（提高准确度）|補充說明（提高準確度）
+e.g. 2 scoops of rice, fried in oil|เช่น ข้าว 2 ทัพพี ผัดน้ำมัน|例如：两勺米饭，用油炒|例如：兩勺白飯，用油炒
+Analyze with Gemini|วิเคราะห์ด้วย Gemini|用 Gemini 分析|用 Gemini 分析
+Analyze again|วิเคราะห์อีกครั้ง|重新分析|重新分析
+Meal name|ชื่อมื้อ|餐点名称|餐點名稱
+Also keep in saved meals|เก็บไว้ในเมนูที่บันทึกด้วย|同时保存到常用餐点|同時儲存到常用餐點
+Save meal|บันทึกมื้อ|保存餐点|儲存餐點
+about {0} g · {1} kcal|ประมาณ {0} ก. · {1} kcal|约 {0} g · {1} kcal|約 {0} g · {1} kcal
+Analyzing, this can take a few seconds…|กำลังวิเคราะห์ อาจใช้เวลาสักครู่…|正在分析，可能需要几秒…|正在分析，可能需要幾秒…
+Add your Gemini API key in Settings first.|ใส่ Gemini API key ในตั้งค่าก่อน|请先在设置中填写 Gemini API 密钥。|請先在設定中填寫 Gemini API 金鑰。
+Free limit reached. Wait a while and try again, or type the values in.|ใช้ครบโควตาฟรีแล้ว รอสักพักแล้วลองใหม่ หรือพิมพ์ค่าเอง|免费额度已用完。请稍后重试，或手动输入。|免費額度已用完。請稍後重試，或手動輸入。
+Gemini refused the request ({0}). {1}|Gemini ปฏิเสธคำขอ ({0}) {1}|Gemini 拒绝了请求（{0}）。{1}|Gemini 拒絕了請求（{0}）。{1}
+No food was found in this photo. Add details or type the values in.|ไม่พบอาหารในรูปนี้ เพิ่มรายละเอียดหรือพิมพ์ค่าเอง|照片中没有找到食物。请补充说明或手动输入。|照片中沒有找到食物。請補充說明或手動輸入。
+Cannot reach Gemini. The preview inside Claude blocks it, so use the installed version. If you already are, check your internet.|เชื่อมต่อ Gemini ไม่ได้ ตัวอย่างใน Claude ถูกบล็อก ให้ใช้เวอร์ชันที่ติดตั้ง ถ้าใช้อยู่แล้วให้เช็กอินเทอร์เน็ต|无法连接 Gemini。Claude 内的预览会被拦截，请使用已安装的版本；如果已在使用，请检查网络。|無法連線 Gemini。Claude 內的預覽會被攔截，請使用已安裝的版本；若已在使用，請檢查網路。
+Gemini sent an answer the app could not read. Tap analyze again.|Gemini ตอบกลับมาในรูปแบบที่แอปอ่านไม่ได้ ลองวิเคราะห์อีกครั้ง|Gemini 返回的内容无法读取。请再次点按分析。|Gemini 回傳的內容無法讀取。請再次點按分析。
+These are estimates. Fix anything that looks wrong, then save.|เป็นค่าประมาณ แก้ส่วนที่ดูผิดแล้วบันทึก|这些是估算值。请修正明显不对的地方后再保存。|這些是估算值。請修正明顯不對的地方後再儲存。
+Enter a meal name and calories.|ใส่ชื่อมื้อและแคลอรี่|请输入餐点名称和热量。|請輸入餐點名稱和熱量。
+That file could not be read as a photo. Try a JPEG or PNG.|อ่านไฟล์นี้เป็นรูปไม่ได้ ลอง JPEG หรือ PNG|无法把该文件读取为照片。请尝试 JPEG 或 PNG。|無法將該檔案讀取為照片。請嘗試 JPEG 或 PNG。
+Defaults and backup|ค่าเริ่มต้นและสำรองข้อมูล|默认设置与备份|預設設定與備份
+Appearance|การแสดงผล|外观|外觀
+Language|ภาษา|语言|語言
+Theme|ธีม|主题|主題
+System|ตามระบบ|跟随系统|跟隨系統
+Light|สว่าง|浅色|淺色
+Dark|มืด|深色|深色
+Sets and rest|เซ็ตและเวลาพัก|组数与休息|組數與休息
+Rest after warm-up|พักหลังเซ็ตวอร์ม|热身后休息|熱身後休息
+Rest after real set|พักหลังเซ็ตจริง|正式组后休息|正式組後休息
+Warm-up reps|จำนวนครั้งเซ็ตวอร์ม|热身次数|熱身次數
+Real set reps|จำนวนครั้งเซ็ตจริง|正式组次数|正式組次數
+Suggest more weight at|แนะนำเพิ่มน้ำหนักเมื่อทำได้|达到以下次数时建议加重|達到以下次數時建議加重
+Weight increase|น้ำหนักที่เพิ่ม|加重幅度|加重幅度
+Food photo analysis|วิเคราะห์อาหารจากรูป|拍照分析饮食|拍照分析飲食
+Get a free key from Google AI Studio (aistudio.google.com). It is saved only on this device and is left out of backups. Never share it.|รับคีย์ฟรีจาก Google AI Studio (aistudio.google.com) เก็บไว้เฉพาะในเครื่องนี้และไม่รวมในไฟล์สำรอง ห้ามแชร์ให้ใคร|从 Google AI Studio（aistudio.google.com）获取免费密钥。它只保存在本设备，不会包含在备份中，切勿分享。|從 Google AI Studio（aistudio.google.com）取得免費金鑰。它只儲存在本裝置，不會包含在備份中，切勿分享。
+Gemini API key|Gemini API key|Gemini API 密钥|Gemini API 金鑰
+Model|โมเดล|模型|模型
+Sync between devices|ซิงก์ระหว่างอุปกรณ์|多设备同步|多裝置同步
+Connected as|เชื่อมต่อด้วย|已连接账号|已連線帳號
+Sync now|ซิงก์เดี๋ยวนี้|立即同步|立即同步
+Disconnect|ยกเลิกการเชื่อมต่อ|断开连接|中斷連線
+Syncs when you open the app and a few seconds after each change. A workout in progress stays on this device until you finish it.|ซิงก์เมื่อเปิดแอปและไม่กี่วินาทีหลังแก้ไข การออกกำลังกายที่กำลังทำอยู่จะอยู่ในเครื่องนี้จนกว่าจะจบ|打开应用时以及每次修改几秒后会自动同步。进行中的训练在结束前只保存在本设备。|開啟應用程式時以及每次修改幾秒後會自動同步。進行中的訓練在結束前只儲存在本裝置。
+Use the same Firebase account on every device. These boxes are saved only on this device.|ใช้บัญชี Firebase เดียวกันในทุกอุปกรณ์ ข้อมูลในช่องเหล่านี้เก็บในเครื่องนี้เท่านั้น|所有设备使用同一个 Firebase 账号。这些输入内容只保存在本设备。|所有裝置使用同一個 Firebase 帳號。這些輸入內容只儲存在本裝置。
+Web API key|Web API key|Web API 密钥|Web API 金鑰
+Project ID|Project ID|项目 ID|專案 ID
+Account email|อีเมลบัญชี|账号邮箱|帳號電子郵件
+Account password|รหัสผ่านบัญชี|账号密码|帳號密碼
+Connect and sync|เชื่อมต่อและซิงก์|连接并同步|連線並同步
+Backup|สำรองข้อมูล|备份|備份
+Data stays in this browser. Copy a backup now and then, or to move it to your iPad.|ข้อมูลอยู่ในเบราว์เซอร์นี้ ควรคัดลอกไฟล์สำรองเป็นครั้งคราว หรือใช้ย้ายไป iPad|数据保存在此浏览器中。请不定期复制备份，或用它迁移到 iPad。|資料儲存在此瀏覽器中。請不定期複製備份，或用它遷移到 iPad。
+Copy backup|คัดลอกข้อมูลสำรอง|复制备份|複製備份
+Restore from text|กู้คืนจากข้อความ|从文本恢复|從文字還原
+Paste a backup here, then tap Restore|วางข้อมูลสำรองที่นี่ แล้วกดกู้คืน|在此粘贴备份，然后点按恢复|在此貼上備份，然後點按還原
+Reset all data|ล้างข้อมูลทั้งหมด|重置所有数据|重設所有資料
+Recovery hours|ชั่วโมงพักฟื้น|恢复时长|恢復時數
+Main muscle: red until the first number, orange until the second. Helper muscle: orange until the first.|กล้ามเนื้อหลัก: แดงจนถึงเลขแรก ส้มจนถึงเลขที่สอง กล้ามเนื้อรอง: ส้มจนถึงเลขแรก|主要肌肉：红色持续到第一个数字，橙色持续到第二个数字。辅助肌肉：橙色持续到第一个数字。|主要肌肉：紅色持續到第一個數字，橙色持續到第二個數字。輔助肌肉：橙色持續到第一個數字。
+Tap again to confirm|แตะอีกครั้งเพื่อยืนยัน|再次点按确认|再次點按確認
+Remove?|ลบ?|移除？|移除？
+Selected. Use Copy from the menu.|เลือกข้อความแล้ว ใช้คำสั่งคัดลอกจากเมนู|已选中。请使用菜单中的复制。|已選取。請使用選單中的拷貝。
+Copied. Paste it into Notes to keep it.|คัดลอกแล้ว วางในแอปโน้ตเพื่อเก็บไว้|已复制。请粘贴到备忘录中保存。|已拷貝。請貼到備忘錄中保存。
+That is not a Lift Log backup. Paste the whole copied text.|นี่ไม่ใช่ไฟล์สำรองของ Lift Log ให้วางข้อความที่คัดลอกมาทั้งหมด|这不是 Lift Log 的备份。请粘贴完整的复制内容。|這不是 Lift Log 的備份。請貼上完整的拷貝內容。
+Backup restored.|กู้คืนข้อมูลแล้ว|备份已恢复。|備份已還原。
+All data reset. Sync was disconnected.|ล้างข้อมูลทั้งหมดแล้ว และยกเลิกการซิงก์|所有数据已重置，同步已断开。|所有資料已重設，同步已中斷。
+This browser is blocking storage, so changes will be lost when you close the page.|เบราว์เซอร์นี้บล็อกการเก็บข้อมูล การเปลี่ยนแปลงจะหายเมื่อปิดหน้านี้|此浏览器禁止存储，关闭页面后更改会丢失。|此瀏覽器禁止儲存，關閉頁面後變更會遺失。
+Syncing…|กำลังซิงก์…|正在同步…|正在同步…
+Fill in all four boxes.|กรอกให้ครบทั้งสี่ช่อง|请填写全部四个输入框。|請填寫全部四個輸入框。
+Signing in…|กำลังเข้าสู่ระบบ…|正在登录…|正在登入…
+Could not sign in: {0}|เข้าสู่ระบบไม่ได้: {0}|无法登录：{0}|無法登入：{0}
+Problem: {0}|มีปัญหา: {0}|出现问题：{0}|發生問題：{0}
+no internet, or the request was blocked.|ไม่มีอินเทอร์เน็ต หรือคำขอถูกบล็อก|没有网络，或请求被拦截。|沒有網路，或請求被攔截。
+Firebase refused access. Check the rules and that you are signed in with the right account. ({0})|Firebase ปฏิเสธการเข้าถึง ตรวจกฎและบัญชีที่ใช้ ({0})|Firebase 拒绝访问。请检查规则以及登录的账号。（{0}）|Firebase 拒絕存取。請檢查規則與登入的帳號。（{0}）
+Data is too large to sync|ข้อมูลใหญ่เกินกว่าจะซิงก์|数据太大，无法同步|資料太大，無法同步
+Synced at {0} · {1} days of watch data|ซิงก์เมื่อ {0} · มีข้อมูลนาฬิกา {1} วัน|{0} 已同步 · 手表数据 {1} 天|{0} 已同步 · 手錶資料 {1} 天
+Synced at {0} · {1} day of watch data|ซิงก์เมื่อ {0} · มีข้อมูลนาฬิกา {1} วัน|{0} 已同步 · 手表数据 {1} 天|{0} 已同步 · 手錶資料 {1} 天
+Synced at {0}|ซิงก์เมื่อ {0}|{0} 已同步|{0} 已同步
+Synced|ซิงก์แล้ว|已同步|已同步
+Sync problem|ซิงก์มีปัญหา|同步出现问题|同步發生問題
+Rest {0}|พัก {0}|休息 {0}|休息 {0}
+Go|ไป!|开始|開始
+Skip|ข้าม|跳过|跳過`;
+const DICT=new Map(),PATS=[];
+{const c={th:1,'zh-Hans':2,'zh-Hant':3}[LANG];
+ if(c){for(const line of RAW.trim().split('\n')){const p=line.split('|');if(p.length<4||!p[c])continue;DICT.set(p[0],p[c]);
+   if(p[0].includes('{')){const rx=p[0].replace(/[.*+?^$()[\]\\|]/g,'\\$&').replace(/\{(\d)\}/g,'(.+?)');PATS.push({re:new RegExp('^'+rx+'$','s'),to:p[c],len:p[0].length})}}
+  PATS.sort((a,b)=>b.len-a.len)}}
+const L=s=>DICT.get(s)??s;
+const UNITS={sec:{th:'วินาที','zh-Hans':'秒','zh-Hant':'秒'},reps:{th:'ครั้ง','zh-Hans':'次','zh-Hant':'次'}};
+function tr(s){
+  const d=DICT.get(s);if(d!==undefined)return d;
+  let m=/^(.+?) \((kcal|g|kg|cm|sec|km|reps)\)$/.exec(s);if(m&&DICT.has(m[1]))return DICT.get(m[1])+' ('+(UNITS[m[2]]?.[LANG]||m[2])+')';
+  for(const p of PATS){const m=p.re.exec(s);if(m)return p.to.replace(/\{(\d)\}/g,(_,i)=>tr(m[+i+1]))}
+  m=/^([\d.]+) kcal · P ([\d.]+) · C ([\d.]+) · F ([\d.]+) · Fiber ([\d.]+)$/.exec(s);
+  if(m)return `${m[1]} kcal · ${L('Protein')} ${m[2]} · ${L('Carbs')} ${m[3]} · ${L('Fat')} ${m[4]} · ${L('Fiber')} ${m[5]}`;
+  return s}
+const SKIPTAG=new Set(['SCRIPT','STYLE','TEXTAREA']);
+function trNode(n){
+  if(!DICT.size)return;
+  if(n.nodeType===3){const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(n.nodeValue);if(!m[2])return;const t=tr(m[2]);if(t!==m[2])n.nodeValue=m[1]+t+m[3];return}
+  if(n.nodeType!==1||n.hasAttribute('data-nt'))return;
+  for(const a of ['placeholder','aria-label','title']){const v=n.getAttribute(a);if(v){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}
+  if(SKIPTAG.has(n.tagName))return;
+  n.childNodes.forEach(trNode)}
+function startTranslator(){if(!DICT.size)return;trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+function tabInit(){try{const t=sessionStorage.getItem('liftlog.tab');if(t){sessionStorage.removeItem('liftlog.tab');return t}}catch(e){}return'today'}
+function applyTheme(){const r=document.documentElement;if(P.theme==='light'||P.theme==='dark')r.setAttribute('data-theme',P.theme);else r.removeAttribute('data-theme');
+  const dark=P.theme==='dark'||(P.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0D0E10':'#F0F2F4'}
+let wl=null;
+async function wakeSync(){try{if(S.active&&!wl&&navigator.wakeLock&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!S.active&&wl){await wl.release();wl=null}}catch(e){wl=null}}
+
 const MUS={chest:'Chest',shoulders:'Shoulders',reardelts:'Rear delts',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',upperback:'Upper back',lats:'Lats',lowerback:'Lower back',glutes:'Glutes',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves'};
+const MUSEN=Object.assign({},MUS);for(const k in MUS)MUS[k]=L(MUSEN[k]);
 const REC={chest:[48,72],shoulders:[48,72],reardelts:[48,72],biceps:[36,48],triceps:[36,48],forearms:[24,48],abs:[24,48],upperback:[48,72],lats:[48,72],lowerback:[48,72],glutes:[48,72],quads:[48,72],hamstrings:[48,72],calves:[24,48]};
 const TYPES=['Dumbbell','Barbell','Machine','Smith Machine','Cable','Bodyweight'];
 const EX=`dbflat|Flat Bench Press|0|chest|triceps shoulders
@@ -127,7 +491,7 @@ backext|Back Extension|5|lowerback|glutes hamstrings`.split('\n').map(l=>{const[
 const pad=n=>String(n).padStart(2,'0');
 const ymd=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pdate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const nice=s=>{const d=pdate(s);return `${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
+const nice=s=>{const d=pdate(s);return LANG.startsWith('zh')?`${d.getMonth()+1}月${d.getDate()}日 ${DAYS[d.getDay()]}`:`${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:''};
@@ -170,9 +534,9 @@ function logSched(){
 const allEx=()=>EX.concat(S.custom);
 const exOf=id=>allEx().find(e=>e.id===id)||{id,name:'Deleted exercise',type:'Machine',p:[],s:[]};
 const exLabel=e=>`${e.name} · ${e.type}`;
-const names=a=>a.map(m=>MUS[m]).join(', ')||'None';
+const names=a=>a.map(m=>MUS[m]).join(', ')||L('None');
 
-let UI={tab:'today',sub:'programs',hsub:'week',prog:null,year:new Date().getFullYear(),day:ymd(),week:0,stepsOpen:false,fday:ymd(),mus:null,q:'',fm:'',chart:'',io:'',msg:''};
+let UI={tab:tabInit(),sub:'programs',hsub:'week',prog:null,year:new Date().getFullYear(),day:ymd(),week:0,stepsOpen:false,fday:ymd(),mus:null,q:'',fm:'',chart:'',io:'',msg:''};
 
 /* ---------- body map ---------- */
 const BASE='M101 62L72 68Q52 70 48 92L40 140L30 190L24 222Q22 238 32 238Q40 236 41 224L52 186L62 140L66 118L70 160L74 196Q66 220 68 262L74 300Q68 330 74 362L78 396L70 408L92 408L92 392L94 350Q98 330 95 300L101 224Z';
@@ -194,7 +558,11 @@ function fatigue(now=Date.now()){
   for(const o of Object.values(out))o.st=now<o.red?'r':now<o.until?'o':'';
   return out;
 }
-const hrs=ms=>{const h=Math.ceil(ms/36e5);return h>=24?`${Math.floor(h/24)}d ${h%24}h`:`${h}h`};
+const hrs=ms=>{const h=Math.ceil(ms/36e5),d=Math.floor(h/24),r=h%24;
+  if(LANG==='th')return h>=24?`${d} วัน ${r} ชม.`:`${h} ชม.`;
+  if(LANG==='zh-Hans')return h>=24?`${d}天${r}小时`:`${h}小时`;
+  if(LANG==='zh-Hant')return h>=24?`${d}天${r}小時`:`${h}小時`;
+  return h>=24?`${d}d ${r}h`:`${h}h`};
 
 /* ---------- history helpers ---------- */
 function lastEntry(exId,gym){for(let i=S.sessions.length-1;i>=0;i--){const s=S.sessions[i];if(s.gym!==gym)continue;const e=s.ex.find(x=>x.exId===exId);if(e)return{s,e}}return null}
@@ -218,7 +586,7 @@ function vToday(){
   const due=S.programs.filter(p=>p.days.includes(wd)), cdue=S.cardioTypes.filter(c=>c.days.includes(wd));
   const done=S.sessions.filter(s=>s.date===t), d=S.daily[t]||{};
   const week=Array.from({length:7},(_,i)=>{const x=new Date(now);x.setDate(now.getDate()-((wd+6)%7)+i);const k=ymd(x),st=dayState(k);
-    return `<div style="text-align:center;flex:1"><div class="mut">${DAYS[x.getDay()]}</div><span class="chip ${st==='t'?'g':st==='x'?'r':''}" ${k===t?'style="outline:2px solid #fff"':''}>${x.getDate()}</span></div>`}).join('');
+    return `<div style="text-align:center;flex:1"><div class="mut">${DAYS[x.getDay()]}</div><span class="chip ${st==='t'?'g':st==='x'?'r':''}" ${k===t?'style="outline:2px solid var(--fg)"':''}>${x.getDate()}</span></div>`}).join('');
   const card=p=>`<div class="card"><div class="row between"><div><h2>${esc(p.name)}</h2><div class="mut">${esc(p.gym)} · ${p.items.length} exercises</div></div>${done.some(s=>s.programId===p.id)?'<span class="chip g">Finished</span>':''}</div>
     <p class="mut">${p.items.map(i=>esc(exOf(i.exId).name)).join(' · ')||'No exercises yet'}</p><button class="pri wide" data-act="start" data-id="${p.id}">Start workout</button></div>`;
   return head('Today',nice(t)+syncTag())+`<div class="grid"><div class="card row" style="flex-wrap:nowrap;gap:2px">${week}</div></div>
@@ -237,11 +605,11 @@ function vWorkout(){
   const a=S.active;
   const total=a.ex.reduce((n,e)=>n+e.sets.length,0), done=a.ex.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);
   return head(esc(a.name),`${esc(a.gym)} · ${done} of ${total} sets done`,`<button class="sm bad" data-act="discard">Cancel workout</button>`)+
-  `<div class="grid two">${a.ex.map((e,i)=>{const x=exOf(e.exId), adv=advice(e.exId,a.gym), l=lastEntry(e.exId,a.gym);let n=0;
-    return `<section class="card"><h3>${esc(x.name)}</h3><div class="mut">${x.type} · ${names(x.p)}${x.s.length?' (also '+names(x.s)+')':''}</div>
+  `<div class="prog"><i style="width:${total?Math.round(done/total*100):0}%"></i></div><div class="grid two">${a.ex.map((e,i)=>{const x=exOf(e.exId), adv=advice(e.exId,a.gym), l=lastEntry(e.exId,a.gym);let n=0;
+    return `<section class="card"><h3>${esc(x.name)}</h3><div class="mut">${x.type} · ${names(x.p)}${x.s.length?' ('+L('also')+' '+names(x.s)+')':''}</div>
     ${e.options.length>1?`<div class="pick">${e.options.map(o=>`<button class="sm ${o===e.exId?'on':''}" data-act="swap" data-i="${i}" data-ex="${o}">${exOf(o).type}</button>`).join('')}</div>`:''}
     <textarea id="n${i}" data-wnote="${i}" rows="1" placeholder="Note to self: seat height, angle…" aria-label="Note" style="margin-top:8px">${esc(e.note)}</textarea>
-    ${adv?`<p style="color:var(--go);margin:8px 0 0">${adv}</p>`:''}${l?`<div class="mut">Filled from ${nice(l.s.date)}</div>`:''}
+    ${adv?`<p style="color:var(--accent);margin:8px 0 0">${adv}</p>`:''}${l?`<div class="mut">Filled from ${nice(l.s.date)}</div>`:''}
     <div class="set sethead"><span>Set</span><span>kg</span><span>Reps</span><span>Done</span></div>
     ${e.sets.map((s,j)=>`<div class="set"><span class="tag ${s.warm?'w':''}">${s.warm?'W':++n}</span>
       <input id="w${i}_${j}" aria-label="Weight in kg" inputmode="decimal" data-set="${i},${j},w" value="${s.w}"><input id="r${i}_${j}" aria-label="Reps" inputmode="numeric" data-set="${i},${j},r" value="${s.r}">
@@ -293,7 +661,7 @@ function vHistory(){
    <div class="heat" id="heat" style="margin-top:10px"><div class="months">${Array.from({length:Math.ceil(i/7)},(_,w)=>`<span>${months[w]||''}</span>`).join('')}</div><div class="cells">${cells}</div></div>
    <div class="row mut"><span><i class="key" style="background:var(--go)"></i>Trained</span><span><i class="key" style="background:#ff5a2f"></i>Missed</span></div></div>
    <div class="card list" style="margin-top:12px"><div><h3>${nice(k)}</h3>${dd?`<div class="mut">${dd.steps||0} steps · ${dd.kcal||0} kcal</div>`:''}</div>
-   ${ss.map(s=>`<div><div class="row between"><b>${esc(s.name)}</b><button class="sm bad" data-act="delsess" data-id="${s.id}">Delete</button></div><div class="mut">${s.min||0} min${s.kcal?` · ${s.kcal} kcal`:''}</div>${s.ex.map(e=>`<div>${esc(exLabel(exOf(e.exId)))}<div class="mut">${e.sets.map(x=>`${x.warm?'W ':''}${x.w===''?'–':x.w+' kg'} × ${x.r}`).join(', ')}</div></div>`).join('')}</div>`).join('')}
+   ${ss.map(s=>`<div><div class="row between"><b>${esc(s.name)}</b><button class="sm bad" data-act="delsess" data-id="${s.id}">Delete</button></div><div class="mut">${s.min||0} min${s.kcal?` · ${s.kcal} kcal`:''}</div>${s.ex.map(e=>`<div>${esc(exLabel(exOf(e.exId)))}${e.pr?' <span class="chip g">New best</span>':''}<div class="mut">${e.sets.map(x=>`${x.warm?'W ':''}${x.w===''?'–':x.w+' kg'} × ${x.r}`).join(', ')}</div></div>`).join('')}</div>`).join('')}
    ${cs.map(c=>`<div class="row between"><div><b>${esc(c.name)}</b><div class="mut">${c.min||0} min${c.km?` · ${c.km} km`:''}${c.kcal?` · ${c.kcal} kcal`:''}</div></div><button class="sm bad" data-act="delcardio" data-id="${c.id}">Delete</button></div>`).join('')}
    ${ss.length||cs.length?'':`<div class="mut">${dayState(k)==='x'?'Missed: something was scheduled and nothing was logged.':'Nothing logged on this day.'}</div>`}</div>`;
 }
@@ -318,16 +686,16 @@ function vWeek(){
   <div class="grid" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">${stat('Days trained','active')}${stat('Real sets','sets')}${stat('Volume','vol',' kg')}${stat('Lifting time','lift',' min')}${stat('Cardio time','cmin',' min')}${stat('Cardio distance','km',' km')}${stat('Workout calories','wkcal',' kcal')}${stat('Steps','steps')}${stat('Daily calories burned','dkcal',' kcal')}</div>
   ${stepsCard(w,prev)}
   <div class="card" style="margin-top:12px"><h3>Sets per muscle</h3><div class="mut">Main muscle counts 1 per real set, helper muscle counts half.</div>
-  ${hit.map(([k,v])=>`<div class="row" style="flex-wrap:nowrap;margin-top:8px"><span style="width:96px;flex:none">${MUS[k]}</span><span style="flex:1"><span style="display:block;height:10px;border-radius:5px;background:var(--go);width:${v/max*100}%"></span></span><span style="width:34px;text-align:right">${v}</span></div>`).join('')}
+  ${hit.map(([k,v])=>`<div class="row" style="flex-wrap:nowrap;margin-top:8px"><span style="width:96px;flex:none">${MUS[k]}</span><span style="flex:1"><span style="display:block;height:10px;border-radius:5px;background:var(--accent);width:${v/max*100}%"></span></span><span style="width:34px;text-align:right">${v}</span></div>`).join('')}
   <p class="mut">${hit.length?(none.length?'Not trained: '+names(none):'Every muscle got some work.'):'No lifting logged this week.'}</p></div>`;
 }
 function stepsCard(w,prev){
-  const cur=w.days.map(d=>+S.daily[d]?.steps||0), old=prev.days.map(d=>+S.daily[d]?.steps||0), max=Math.max(1,...cur,...old);
-  const short=v=>v>=1000?(v/1000).toFixed(1)+'k':v, logged=cur.filter(v=>v), best=Math.max(...cur), H=v=>v/max*120;
+  const goal=+S.goals.steps||0, cur=w.days.map(d=>+S.daily[d]?.steps||0), old=prev.days.map(d=>+S.daily[d]?.steps||0), max=Math.max(1,goal,...cur,...old);
+  const short=v=>v>=1000?(v/1000).toFixed(1)+'k':v, logged=cur.filter(v=>v), best=Math.max(...cur), H=v=>v/max*118, gy=142-H(goal);
   return `<div class="card" style="margin-top:12px"><h3>Steps per day</h3><div class="mut">${logged.length?`Average ${Math.round(logged.reduce((a,b)=>a+b,0)/logged.length).toLocaleString('en')} · Best ${DAYS[pdate(w.days[cur.indexOf(best)]).getDay()]} ${best.toLocaleString('en')}`:'No steps entered this week.'}</div>
-  <svg viewBox="0 0 350 165" style="width:100%;height:auto;max-width:560px" role="img" aria-label="Steps per day, ${w.days.map((d,i)=>DAYS[pdate(d).getDay()]+' '+cur[i]).join(', ')}">${w.days.map((d,i)=>{const x=i*50+6;return `<rect x="${x}" y="${142-H(old[i])}" width="14" height="${H(old[i])}" rx="3" fill="var(--mus)"/><rect x="${x+16}" y="${142-H(cur[i])}" width="20" height="${H(cur[i])}" rx="3" fill="var(--go)"/>${cur[i]?`<text x="${x+26}" y="${137-H(cur[i])}" text-anchor="middle" style="fill:var(--fg)">${short(cur[i])}</text>`:''}<text x="${x+18}" y="160" text-anchor="middle">${DAYS[pdate(d).getDay()]}</text>`}).join('')}</svg>
-  <div class="row mut"><span><i class="key" style="background:var(--go)"></i>This week shown</span><span><i class="key"></i>Week before</span></div>
-  <details id="stepsd" ${UI.stepsOpen?'open':''} style="margin-top:10px"><summary>Enter or edit steps</summary><div class="grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${w.days.filter(d=>d<=ymd()).map(d=>`<label>${nice(d)}<input id="st_${d}" inputmode="numeric" data-steps="${d}" value="${S.daily[d]?.steps??''}"></label>`).join('')}</div><button class="sm" style="margin-top:8px" data-act="refresh">Update graph</button></details></div>`;
+  <svg viewBox="0 0 350 165" style="width:100%;height:auto;max-width:560px" role="img" aria-label="Steps per day">${w.days.map((d,i)=>{const x=i*50+6;return `<rect x="${x}" y="${142-H(old[i])}" width="14" height="${H(old[i])}" rx="3" fill="var(--mus)"/><rect x="${x+16}" y="${142-H(cur[i])}" width="20" height="${H(cur[i])}" rx="3" fill="${goal&&cur[i]>=goal?'var(--go)':'var(--accent)'}"/>${cur[i]?`<text x="${x+26}" y="${137-H(cur[i])}" text-anchor="middle" style="fill:var(--fg)">${short(cur[i])}</text>`:''}<text x="${x+18}" y="160" text-anchor="middle">${DAYS[pdate(d).getDay()]}</text>`}).join('')}${goal?`<line x1="0" x2="350" y1="${gy}" y2="${gy}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>`:''}</svg>
+  <div class="row mut"><span><i class="key" style="background:var(--accent)"></i>This week shown</span><span><i class="key"></i>Week before</span>${goal?`<span><i class="key" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></i>Goal ${short(goal)}</span>`:''}</div>
+  <details id="stepsd" ${UI.stepsOpen?'open':''} style="margin-top:10px"><summary>Enter or edit steps</summary><label style="margin-top:8px">Daily step goal<input id="st_goal" inputmode="numeric" data-goal="steps" value="${S.goals.steps??''}"></label><div class="grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${w.days.filter(d=>d<=ymd()).map(d=>`<label>${nice(d)}<input id="st_${d}" inputmode="numeric" data-steps="${d}" value="${S.daily[d]?.steps??''}"></label>`).join('')}</div><button class="sm" style="margin-top:8px" data-act="refresh">Update graph</button></details></div>`;
 }
 
 /* ---------- food ---------- */
@@ -340,7 +708,7 @@ let draft=null;
 function vFood(){
   const d=UI.fday, meals=S.meals.filter(m=>m.date===d), total=k=>r1(meals.reduce((a,m)=>a+(+m[k]||0),0));
   return head('Food','Estimates from photos, check before saving')+`<div class="card row between" style="flex-wrap:nowrap"><button class="sm" aria-label="Previous day" data-act="fday" data-d="-1">‹</button><h3>${d===ymd()?'Today':nice(d)}</h3><button class="sm" aria-label="Next day" data-act="fday" data-d="1" ${d>=ymd()?'disabled style="opacity:.3"':''}>›</button></div>
-  <div class="grid two" style="margin-top:12px"><div class="card">${NUT.map(([k,l,u])=>{const v=total(k),g=+S.goals[k]||0;return `<div style="margin-bottom:10px"><div class="row between"><b>${l}</b><span>${v}${g?` / ${g}`:''} ${u}</span></div><div style="height:8px;border-radius:4px;background:var(--s2);margin-top:4px"><div style="height:8px;border-radius:4px;background:${g&&v>g?'var(--warn)':'var(--go)'};width:${g?Math.min(100,v/g*100):0}%"></div></div></div>`}).join('')}<button class="sm" data-act="goals">Set daily goals</button></div>
+  <div class="grid two" style="margin-top:12px"><div class="card">${NUT.map(([k,l,u])=>{const v=total(k),g=+S.goals[k]||0;return `<div style="margin-bottom:10px"><div class="row between"><b>${l}</b><span>${v}${g?` / ${g}`:''} ${u}</span></div><div style="height:8px;border-radius:4px;background:var(--s2);margin-top:4px"><div style="height:8px;border-radius:4px;background:${g&&v>g?'var(--warn)':'var(--accent)'};width:${g?Math.min(100,v/g*100):0}%"></div></div></div>`}).join('')}<button class="sm" data-act="goals">Set daily goals</button></div>
   <div class="grid">
    <div class="card"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="pri" data-act="photo" data-src="cam">Take photo</button><button class="pri" data-act="photo" data-src="lib">Choose photo</button></div><button class="wide" style="margin-top:8px" data-act="manual">Type it in</button>
    ${S.favs.length?`<div class="mut" style="margin-top:12px">Saved meals, tap to add</div><div class="pick">${S.favs.map(f=>`<button class="sm" data-act="fav" data-id="${f.id}">${esc(f.name)}</button><button class="sm bad" aria-label="Remove saved meal ${esc(f.name)}" data-act="delfav" data-id="${f.id}">×</button>`).join('')}</div>`:''}</div>
@@ -396,7 +764,7 @@ const SYK='liftlog.sync'; /* sign-in details stay out of the app data and out of
 const syn=()=>{try{return JSON.parse(localStorage.getItem(SYK)||'null')}catch(e){return null}};
 const setSyn=o=>{try{o?localStorage.setItem(SYK,JSON.stringify(o)):localStorage.removeItem(SYK)}catch(e){}};
 let syncMsg='',syncing=false,syncT=null,lastTry=0;
-const syncTag=()=>{const c=syn();if(!c)return'';return syncMsg.startsWith('Problem')?' · Sync problem':c.last?` · Synced ${new Date(c.last).toTimeString().slice(0,5)}`:''};
+const syncTag=()=>{const c=syn();if(!c)return'';return syncMsg.startsWith('Problem')?' · '+L('Sync problem'):c.last?` · ${L('Synced')} ${new Date(c.last).toTimeString().slice(0,5)}`:''};
 async function jf(url,opt){const r=await fetch(url,opt),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error?.message||('HTTP '+r.status));e.status=r.status;throw e}return j}
 async function idToken(c){if(c.idToken&&c.exp>Date.now()+60000)return c.idToken;
   const j=await jf('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(c.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.refresh)});
@@ -449,6 +817,7 @@ async function connect(){
     persist();render();sync(true)}
   catch(e){setStat('Could not sign in: '+(e instanceof TypeError?'no internet, or the request was blocked.':e.message.replace(/_/g,' ').toLowerCase()))}
 }
+function prefCard(){return `<div class="card"><h3>Appearance</h3><div class="mut" style="margin-top:10px">Language</div><div class="pick">${LANGS.map(([k,n])=>`<button class="sm ${LANG===k?'on':''}" data-act="lang" data-k="${k}" data-nt lang="${k}">${n}</button>`).join('')}</div><div class="mut" style="margin-top:14px">Theme</div><div class="pick">${[['system','System'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button class="sm ${P.theme===k?'on':''}" data-act="theme" data-k="${k}">${n}</button>`).join('')}</div></div>`}
 function syncCard(){const c=syn();
   if(c)return `<div class="card"><h3>Sync between devices</h3><p>Connected as <b>${esc(c.email)}</b></p><p class="mut" id="y_msg" role="status">${esc(syncMsg)}</p><div class="row"><button class="pri" data-act="syncnow">Sync now</button><button class="bad" data-act="disc">Disconnect</button></div><p class="mut">Syncs when you open the app and a few seconds after each change. A workout in progress stays on this device until you finish it.</p></div>`;
   return `<div class="card"><h3>Sync between devices</h3><p class="mut">Use the same Firebase account on every device. These boxes are saved only on this device.</p>
@@ -473,15 +842,15 @@ function vProgress(){
   if(pts.length){const lo=Math.min(...pts.map(p=>p.w)),hi=Math.max(...pts.map(p=>p.w)),a=Math.max(0,lo-5),b=hi+5,X=i=>pts.length===1?180:44+i*(296/(pts.length-1)),Y=v=>150-(v-a)/(b-a)*130;
     chart=`<div class="row between" style="margin-top:12px"><div><div class="big">${pts[pts.length-1].w} kg</div><div class="mut">Latest</div></div><div><div class="big">${hi} kg</div><div class="mut">Best</div></div></div>
     <svg viewBox="0 0 360 178" style="width:100%;height:auto" role="img" aria-label="Weight over time">${[lo,hi].map(v=>`<line x1="40" x2="350" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="0" y="${Y(v)+4}">${v}</text>`).join('')}
-    <polyline fill="none" stroke="var(--go)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.w)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.w)}" r="4" fill="var(--go)"><title>${nice(p.d)}: ${p.w} kg</title></circle>`).join('')}
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.w)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.w)}" r="4" fill="var(--accent)"><title>${nice(p.d)}: ${p.w} kg</title></circle>`).join('')}
     <text x="40" y="172">${nice(pts[0].d)}</text>${pts.length>1?`<text x="350" y="172" text-anchor="end">${nice(pts[pts.length-1].d)}</text>`:''}</svg>`}
   const adv=advice(ex,gym);
-  return `<div class="card"><select id="chartsel" aria-label="Exercise">${keys.map(k=>{const[e,g]=k.split(/\|(.*)/s);return `<option value="${esc(k)}" ${k===UI.chart?'selected':''}>${esc(exLabel(exOf(e)))} (${esc(g)})</option>`}).join('')}</select>${chart}${adv?`<p style="color:var(--go)">${adv}</p>`:''}</div>`;
+  return `<div class="card"><select id="chartsel" aria-label="Exercise">${keys.map(k=>{const[e,g]=k.split(/\|(.*)/s);return `<option value="${esc(k)}" ${k===UI.chart?'selected':''}>${esc(exLabel(exOf(e)))} (${esc(g)})</option>`}).join('')}</select>${chart}${adv?`<p style="color:var(--accent)">${adv}</p>`:''}</div>`;
 }
 function vSettings(){
   const f=(k,l)=>`<label>${l}<input id="s_${k}" inputmode="decimal" data-cfg="${k}" value="${S.set[k]}"></label>`;
   return head('Settings','Defaults and backup')+`<div class="grid two">
-  <div class="card"><h3>Sets and rest</h3><div class="grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${f('restWarm','Rest after warm-up (sec)')}${f('restReal','Rest after real set (sec)')}${f('warmReps','Warm-up reps')}${f('realReps','Real set reps')}${f('target','Suggest more weight at (reps)')}${f('step','Weight increase (kg)')}</div></div>
+  ${prefCard()}<div class="card"><h3>Sets and rest</h3><div class="grid" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${f('restWarm','Rest after warm-up (sec)')}${f('restReal','Rest after real set (sec)')}${f('warmReps','Warm-up reps')}${f('realReps','Real set reps')}${f('target','Suggest more weight at (reps)')}${f('step','Weight increase (kg)')}</div></div>
   <div class="card"><h3>Food photo analysis</h3><p class="mut">Get a free key from Google AI Studio (aistudio.google.com). It is saved only on this device and is left out of backups. Never share it.</p>
    <label>Gemini API key<input id="g_key" type="password" autocomplete="off" data-gem="key" value="${esc(gem().key)}"></label>
    <label style="margin-top:8px">Model<input id="g_model" autocapitalize="off" data-gem="model" value="${esc(gem().model)}"></label></div>
@@ -491,12 +860,14 @@ function vSettings(){
    <textarea id="io" rows="4" style="margin-top:8px" placeholder="Paste a backup here, then tap Restore">${esc(UI.io)}</textarea><p class="mut" role="status">${esc(UI.msg)}</p>
    <button class="bad" data-act="reset">Reset all data</button></div>
   <div class="card"><h3>Recovery hours</h3><div class="mut">Main muscle: red until the first number, orange until the second. Helper muscle: orange until the first.</div>
-   ${Object.entries(MUS).map(([k,v])=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><span style="flex:2">${v}</span>${[0,1].map(i=>`<input id="rc_${k}${i}" aria-label="${v} ${i?'clear after':'red until'} hours" style="flex:1" inputmode="numeric" data-rec="${k},${i}" value="${S.set.rec[k][i]}">`).join('')}</div>`).join('')}</div></div>`;
+   ${Object.entries(MUS).map(([k,v])=>`<div class="row" style="flex-wrap:nowrap;margin-top:6px"><span style="flex:2">${v}</span>${[0,1].map(i=>`<input id="rc_${k}${i}" aria-label="${v} ${L(i?'clear after':'red until')} ${L('hours')}" style="flex:1" inputmode="numeric" data-rec="${k},${i}" value="${S.set.rec[k][i]}">`).join('')}</div>`).join('')}</div></div>`;
 }
+const ICON={today:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>',programs:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',food:'<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.2 1.3-3.5 4-3.5 7.5V14h3.5"/>',body:'<circle cx="12" cy="4.5" r="2"/><path d="M6 9h12M12 9v6M9 21l3-6 3 6"/>',history:'<path d="M4 20v-9M10 20V5M16 20v-6M21 20H3"/>',settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
 function render(){
   const v={today:vToday,programs:vPrograms,food:vFood,body:vBody,history:vHistory,settings:vSettings}[UI.tab];
   document.getElementById('app').innerHTML=(storageOK?'':'<div class="card" style="color:var(--warn)">This browser is blocking storage, so changes will be lost when you close the page.</div>')+v();
-  document.getElementById('nav').innerHTML=[['today',S.active?'Workout':'Today'],['programs','Programs'],['food','Food'],['body','Body'],['history','History'],['settings','Settings']].map(([k,l])=>`<button class="${UI.tab===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`).join('');
+  document.getElementById('nav').innerHTML=[['today',S.active?'Workout':'Today'],['programs','Programs'],['food','Food'],['body','Body'],['history','History'],['settings','Settings']].map(([k,l])=>`<button class="${UI.tab===k?'on':''}" data-act="tab" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${l}</span></button>`).join('');
+  wakeSync();
   const h=document.getElementById('heat');if(h){const t=h.querySelector('.td');if(t)h.scrollLeft=t.offsetLeft-h.clientWidth/1.5}
 }
 
@@ -515,6 +886,7 @@ function finishSheet(s){
   sheetCtx={kind:'finish',id:s.id};UI.mus=null;
   openSheet('Workout finished',`<div class="row between"><div><div class="big">${sets}</div><div class="mut">sets</div></div><div><div class="big">${vol.toLocaleString('en')}</div><div class="mut">kg lifted (weight × reps)</div></div><div><div class="big">${s.min}</div><div class="mut">minutes</div></div></div>
   ${bodySVG(st)}<p><span class="chip r">Main</span> ${names(main)}</p><p><span class="chip o">Also worked</span> ${names(also)}</p>
+  ${s.ex.some(e=>e.pr)?`<h3>New personal bests</h3><div class="pick" style="margin-bottom:12px">${s.ex.filter(e=>e.pr).map(e=>`<span class="chip g">${esc(exOf(e.exId).name)} · ${Math.max(...e.sets.filter(x=>!x.warm).map(x=>+x.w||0))} kg</span>`).join('')}</div>`:''}
   <h3>From your watch</h3><div class="cols" style="margin-top:8px"><label>Minutes<input id="f_min" inputmode="numeric" data-fin="min" value="${s.min}"></label><label>Workout kcal<input id="f_kcal" inputmode="numeric" data-fin="kcal" value="${s.kcal??''}"></label><label>Steps today<input id="f_steps" inputmode="numeric" data-daily="steps" value="${S.daily[s.date]?.steps??''}"></label></div>
   <button class="pri wide" style="margin-top:12px" data-act="close">Save</button>`);
 }
@@ -545,6 +917,8 @@ const ACT={
   discard:b=>{if(!sure(b))return false;S.active=null;stopTimer()},
   finish:()=>{const a=S.active,ex=a.ex.map(e=>{const x=exOf(e.exId);return{exId:e.exId,p:x.p,s:x.s,sets:e.sets.filter(s=>s.done).map(({warm,w,r})=>({warm,w,r}))}}).filter(e=>e.sets.length);
     if(!ex.length){UI.msg='Tap ✓ on at least one set before finishing.';return}
+    const top=a=>Math.max(0,...a.filter(x=>!x.warm&&x.w!=='').map(x=>+x.w||0));
+    ex.forEach(e=>{let prev=0;S.sessions.forEach(o=>{if(o.gym===a.gym)o.ex.forEach(q=>{if(q.exId===e.exId)prev=Math.max(prev,top(q.sets))})});e.pr=prev>0&&top(e.sets)>prev});
     const s={id:uid(),programId:a.programId,name:a.name,gym:a.gym,date:a.date,ts:Date.now(),min:Math.max(1,Math.round((Date.now()-a.start)/6e4)),ex};
     S.sessions.push(s);S.active=null;stopTimer();save();render();finishSheet(s);return false},
   'addex-w':()=>{pickSheet('workout');return false}, 'addex-p':()=>{pickSheet('program');return false},
@@ -573,6 +947,8 @@ const ACT={
     try{navigator.clipboard.readText().then(t=>{const n=importHealth(t);if(n){save();render()}else m.textContent='Nothing to import. Run the shortcut first, or paste into the box and tap Import.'},()=>{m.textContent='Clipboard access was refused. Paste into the box and tap Import.'})}catch(e){m.textContent='Paste into the box and tap Import.'}return false},
   importhealth:()=>{const n=importHealth(document.getElementById('h_txt').value);if(!n){document.getElementById('h_msg').textContent='No lines like 2026-12-12,8500,420 found.';return false}},
   connect:()=>{connect();return false}, syncnow:()=>{sync(true);return false}, disc:()=>{setSyn(null);syncMsg='';UI.msg=''},
+  lang:b=>{P.lang=b.dataset.k;saveP();try{sessionStorage.setItem('liftlog.tab','settings')}catch(e){}location.reload();return false},
+  theme:b=>{P.theme=b.dataset.k;saveP();applyTheme()},
   refresh:()=>{},
   fday:b=>{const x=pdate(UI.fday);x.setDate(x.getDate()+ +b.dataset.d);if(ymd(x)<=ymd())UI.fday=ymd(x)},
   photo:b=>{document.getElementById('f_'+b.dataset.src).click();return false},
@@ -620,6 +996,9 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,v=t.value;
   save()});
 document.addEventListener('change',e=>{if((e.target.id==='f_cam'||e.target.id==='f_lib')&&e.target.files[0]){loadPhoto(e.target.files[0]);e.target.value=''}});
 document.addEventListener('toggle',e=>{if(e.target.id==='stepsd')UI.stepsOpen=e.target.open},true);
+applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
+startTranslator();
+document.addEventListener('visibilitychange',()=>wakeSync());
 save();render();
 if(syn())sync();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syn())sync()});

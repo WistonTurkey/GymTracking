@@ -428,10 +428,14 @@ async function sync(manual){
     do{const j=await jf(base+'?pageSize=100'+(pt?'&pageToken='+encodeURIComponent(pt):''),{headers:H});
       for(const d of j.documents||[]){const n=d.name.split('/').pop(),t=d.fields?.j?.stringValue;if(t){raw[n]=t;try{rem[n]=JSON.parse(t)}catch(e){}}}pt=j.nextPageToken||''}while(pt);
     mergeRemote(rem);
+    /* the nightly Shortcut drops its numbers in an inbox document; read it when it is newer than last time */
+    let got=0;
+    try{const ib=await jf(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(c.projectId)}/databases/(default)/documents/users/${encodeURIComponent(c.uid)}/inbox/health`,{headers:H}),t=ib.fields?.t?.stringValue;
+      if(t&&ib.updateTime&&ib.updateTime!==c.inboxAt){got=importHealth(t);c.inboxAt=ib.updateTime}}catch(e){if(e.status!==404)throw e}
     for(const[n,o]of Object.entries(outDocs())){const t=JSON.stringify(o);if(t===raw[n])continue;
       if(t.length>900000)throw new Error('Data is too large to sync');
       await jf(`${base}/${encodeURIComponent(n)}?updateMask.fieldPaths=j`,{method:'PATCH',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({fields:{j:{stringValue:t}}})})}
-    c.last=Date.now();setSyn(c);setStat('Synced at '+new Date(c.last).toTimeString().slice(0,5));
+    c.last=Date.now();setSyn(c);setStat('Synced at '+new Date(c.last).toTimeString().slice(0,5)+(got?` · ${got} day${got>1?'s':''} of watch data`:''));
   }catch(e){setStat('Problem: '+(e instanceof TypeError?'no internet, or the request was blocked.':e.status===401||e.status===403?'Firebase refused access. Check the rules and that you are signed in with the right account. ('+e.message+')':e.message))}
   finally{syncing=false;persist();const a=document.activeElement?.tagName;if(sheetEl.hidden&&!['INPUT','TEXTAREA','SELECT'].includes(a))render()}
 }

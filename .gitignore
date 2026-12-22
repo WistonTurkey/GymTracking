@@ -1,0 +1,5 @@
+.env
+.env.*
+*.local.json
+liftlog-backup*.json
+node_modules/

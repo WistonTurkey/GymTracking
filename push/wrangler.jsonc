@@ -1,0 +1,12 @@
+{
+  "name": "liftlog-push",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "durable_objects": { "bindings": [{ "name": "TIMERS", "class_name": "RestTimer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RestTimer"] }],
+  // VAPID_JWK is a secret: node keygen.mjs | npx wrangler secret put VAPID_JWK
+  "vars": {
+    "APP_ORIGIN": "https://wistonturkey.github.io",
+    "CONTACT_URL": "https://wistonturkey.github.io/GymTracking/"
+  }
+}

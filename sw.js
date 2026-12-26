@@ -1,4 +1,4 @@
-const C='liftlog5';
+const C='liftlog6';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png"])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^liftlog\d+$/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const FONT=/(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com)$/;

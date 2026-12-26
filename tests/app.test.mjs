@@ -30,10 +30,29 @@ test('text is readable in both themes', () => {
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
   const vars = s => Object.fromEntries([...s.matchAll(/--([\w-]+):(#[0-9A-Fa-f]{6})/g)].map(m => [m[1], m[2]]));
   const light = vars(/:root\{(--bg[^}]+)\}/.exec(html)[1]), dark = { ...light, ...vars(/:root\[data-theme="dark"\]\{([^}]+)\}/.exec(html)[1]) };
-  assert.equal(light.accent, '#6B38FB'); assert.equal(dark.accent, '#A685FF');
+  assert.equal(light.accent, '#1557C0'); assert.equal(dark.accent, '#7DB0FF');
   for (const [name, v] of [['light', light], ['dark', dark]])
-    for (const [f, b] of [['fg', 'bg'], ['fg', 's1'], ['fg', 's2'], ['mut', 'bg'], ['mut', 's1'], ['mut', 's2'], ['accent', 's1'], ['accent', 's2'], ['bad', 's2'], ['on-accent', 'accent'], ['on-go', 'go'], ['on-warn', 'warn'], ['on-bad', 'bad']])
+    for (const [f, b] of [['fg', 'bg'], ['fg', 's1'], ['fg', 's2'], ['mut', 'bg'], ['mut', 's1'], ['mut', 's2'], ['accent', 's1'], ['accent', 's2'], ['bad', 's2'], ['on-accent', 'accent'], ['on-go', 'go'], ['on-warn', 'warn'], ['on-bad', 'bad'], ['accent', 'bg'], ['bad', 's1'], ['bad', 'bg']])
       assert.ok(ratio(v[f], v[b]) >= 4.5, `${name} ${f} on ${b}: ${ratio(v[f], v[b]).toFixed(2)}`);
+  for (const v of [light, dark]) assert.ok(ratio('#FFFFFF', v.hot) >= 4.5, 'white on hot');
+  for (const [, c, t] of html.matchAll(/\.p\d\{--pc:(#\w{6});--pd:#\w{6};--pt:(#\w{6})\}/g)) assert.ok(ratio(c, t) >= 4.5, `plate ${c}`);
+});
+
+test('nothing glows', () => {
+  const css = /<style>\n([\s\S]*?)<\/style>/.exec(html)[1];
+  assert.equal(/text-shadow|drop-shadow|backdrop-filter|--glow|--halo|gradient\(|0 0 \d+px/.exec(css)?.[0], undefined);
+});
+test('plates for one side of the bar', () => {
+  const src = /\/\* -+ plates -+ \*\/([\s\S]*?)\/\* -+ end of plates/.exec(html)[1];
+  const ctx = vm.createContext({}); vm.runInContext(src + ';globalThis.f=platesFor', ctx);
+  const f = (w, b = 20) => { const r = ctx.f(w, b); return r && [...r]; };
+  assert.deepEqual(f(62.5), [20, 1.25]); assert.deepEqual(f(60), [20]); assert.deepEqual(f(20), []);
+  assert.deepEqual(f(142.5), [25, 25, 10, 1.25]); assert.deepEqual(f(22.5), [1.25]); assert.deepEqual(f(60, 15), [20, 2.5]);
+  for (const bad of ['', 0, 15, 61, 2000]) assert.equal(f(bad), null, String(bad));
+});
+test('new screens are translated', () => {
+  const keys = new Set(raw.trim().split('\n').map(r => r.split('|')[0]));
+  for (const k of ['Exercise {0} of {1}', '{0} kg per side', 'Bar only', 'Barbell weight (kg)', 'All exercises', '{0} of {1} sets', 'Every set is done. Tap Finish workout.']) assert.ok(keys.has(k), k);
 });
 
 /* runs the real request code with a fake network and no waiting */
